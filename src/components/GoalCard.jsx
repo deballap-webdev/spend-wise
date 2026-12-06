@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useStoreActions, useStoreState } from "easy-peasy";
 import { LuTarget } from "react-icons/lu";
-import { format, parseISO } from "date-fns"
+import { format, parseISO } from "date-fns";
 import EditGoal from "../components/modals/EditGoal";
 import Delete from "./modals/Delete";
 import AddContribution from "./modals/AddContribution";
@@ -14,28 +14,49 @@ const GoalCard = ({ goal }) => {
   const [isEditGoalOpen, setIsEditGoalOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const deleteGoal = useStoreActions((actions) => actions.targets.deleteGoal);
-  const dateTime = parseISO(goal.targetDate)
-  const [isAddContOpen, setIsAddContOpen] = useState(false)
-  const latestDate = useStoreState(state => state.latestDate)
-  const cache = useStoreState(state => state.ratesCache.cache)
-  const currency = useStoreState(state => state.settings.currency)
-  const rateToUSD = cache[latestDate][goal.currency]
-  const targetRate = cache[latestDate][currency]
-  const convTargetAmount = convCurrency(goal.targetAmount, currency, rateToUSD, targetRate)
-  const convSavedAmount = convCurrency(goal.savedAmount, currency, rateToUSD, targetRate)
-  const status = convSavedAmount < convTargetAmount ? "in progress" : "completed"
-  const editFunction = () => { setIsEditGoalOpen(true) }
+  const dateTime = parseISO(goal.targetDate);
+  const [isAddContOpen, setIsAddContOpen] = useState(false);
+  const latestDate = useStoreState((state) => state.latestDate);
+  const cache = useStoreState((state) => state.ratesCache.cache);
+  const currency = useStoreState((state) => state.settings.currency);
+  const rateToUSD = cache[latestDate][goal.currency];
+  const targetRate = cache[latestDate][currency];
+  const convTargetAmount = convCurrency(
+    goal.targetAmount,
+    currency,
+    rateToUSD,
+    targetRate,
+  );
+  const convSavedAmount = convCurrency(
+    goal.savedAmount,
+    currency,
+    rateToUSD,
+    targetRate,
+  );
+  const status =
+    convSavedAmount < convTargetAmount ? "in progress" : "completed";
+  const editFunction = () => {
+    setIsEditGoalOpen(true);
+  };
+
   return (
     <div className="">
       <div className="bg-LIGHT-GREEN text-GREEN2 flex h-25 items-center justify-center rounded-tl-md rounded-tr-md text-[5rem]">
         <LuTarget />
       </div>
       <div className="bg-CARD-BG roounded-br-md flex flex-col gap-3 rounded-bl-md px-3 py-3">
-        <div className="flex justify-between">   <p className="font-bold">{goal.name}</p>
-          <p className="bg-BORDER text-GREEN px-2 py-0.5 rounded-md font-medium text-[0.8rem]">{status}</p></div>
+        <div className="flex justify-between">
+          {" "}
+          <p className="font-bold">{goal.name}</p>
+          <p className="bg-BORDER text-GREEN rounded-md px-2 py-0.5 text-[0.8rem] font-medium">
+            {status}
+          </p>
+        </div>
 
         <p className="text-[0.8rem]">{`Target: ${convTargetAmount.toLocaleString()}`}</p>
-        <p className="text-[0.8rem]">Target Date: {dateTime ? format(dateTime, "d MMM yyyy") : "N/A"}</p>
+        <p className="text-[0.8rem]">
+          Target Date: {dateTime ? format(dateTime, "d MMM yyyy") : "N/A"}
+        </p>
         <p className="text-[1.2rem] font-bold">
           {`${symbol}${convSavedAmount.toLocaleString()} `}
           <span className="text-[0.7rem] font-normal">saved</span>
@@ -48,10 +69,16 @@ const GoalCard = ({ goal }) => {
         </div>
         <p className="text-[0.7rem]">
           {symbol}
-          {convSavedAmount <= convTargetAmount ? (convTargetAmount - convSavedAmount).toLocaleString() : 0} remaining
+          {convSavedAmount <= convTargetAmount
+            ? (convTargetAmount - convSavedAmount).toLocaleString()
+            : 0}
+          remaining
         </p>
         <div className="flex justify-between">
-          <button className="green-button text-nowrap" onClick={() => setIsAddContOpen(true)}>
+          <button
+            className="green-button text-nowrap"
+            onClick={() => setIsAddContOpen(true)}
+          >
             + Add contribution
           </button>
           <div className="flex">
@@ -72,8 +99,9 @@ const GoalCard = ({ goal }) => {
           deleteFunction={deleteGoal}
         />
       )}
-      {isAddContOpen && <AddContribution goal={goal} setIsAddContOpen={setIsAddContOpen} />}
-
+      {isAddContOpen && (
+        <AddContribution goal={goal} setIsAddContOpen={setIsAddContOpen} />
+      )}
     </div>
   );
 };

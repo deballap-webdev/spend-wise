@@ -147,7 +147,6 @@ export default createStore({
     }),
     editBudget: action((state, payload) => {
       state.budgets = state.budgets.map(budget => {
-
         return budget.id === payload.id ? payload : budget
       })
     }),
@@ -160,7 +159,6 @@ export default createStore({
 
   targets: persist({
     goals: [],
-
     addGoal: action((state, payload) => {
       state.goals.push(payload);
     }),
