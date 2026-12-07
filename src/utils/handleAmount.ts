@@ -1,4 +1,6 @@
-const handleAmount = (e) => {
+import type { ChangeEvent } from "react";
+
+const handleAmount = (e: ChangeEvent<HTMLInputElement>) => {
   const regex = /[^0-9.]/g;
   let value = e.target.value.replace(regex, "");
   const parts = value.split(".");

@@ -1,7 +1,19 @@
-type TransactionType = "income" | "expense";
-type currencyType = "NGN" | "EUR" | "USD";
-type categoryType =
-  "health" | "shopping" | "income" | "bills" | "entertainment" | "transport";
+export type TransactionType = "income" | "expense";
+export type CurrencyType = "NGN" | "EUR" | "USD";
+export type CategoryType =
+  | "health"
+  | "shopping"
+  | "income"
+  | "bills"
+  | "entertainment"
+  | "transport"
+  | "food";
+
+export type SymbolType = "₦" | "$" | "€";
+export type CacheItemType = Record<CurrencyType, number>;
+export type CacheType = {
+  [key: string]: CacheItemType;
+};
 
 export interface Transaction {
   id: number;
@@ -11,15 +23,15 @@ export interface Transaction {
   rateToUSD: number;
   date: string;
   type: TransactionType;
-  currency: currencyType;
-  category: categoryType;
+  currency: CurrencyType;
+  category: CategoryType;
 }
 
 export interface Budget {
   id: number;
-  category: categoryType;
+  category: CategoryType;
   limit: number;
-  curremcy: currencyType;
+  curremcy: CurrencyType;
 }
 
 export interface Goal {
@@ -28,5 +40,5 @@ export interface Goal {
   targetAmount: number;
   savedAmount: number;
   targetDate: string;
-  currency: currencyType;
+  currency: CurrencyType;
 }
