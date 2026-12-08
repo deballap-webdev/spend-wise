@@ -20,6 +20,7 @@ const uiModel: UiModelType = {
   setIsCollapsed: action((state, payload) => {
     state.isCollapsed = payload;
   }),
+
   activeOutlet: "Dashboard",
   setActiveOutlet: action((state, payload) => {
     state.activeOutlet = payload;
@@ -29,10 +30,12 @@ const uiModel: UiModelType = {
   setIsLoading: action((state, payload) => {
     state.isLoading = payload;
   }),
+
   fetchError: null,
   setFetchError: action((state, payload) => {
     state.fetchError = payload;
   }),
+
   isNavOpen: false,
   setIsNavOpen: action((state, payload) => {
     state.isNavOpen = payload;

@@ -1,5 +1,7 @@
-import { action, persist, type Action } from "easy-peasy";
+import { action, persist, computed } from "easy-peasy";
+import type { Action, Computed } from "easy-peasy";
 import type { Transaction } from "../types";
+import { parseISO } from "date-fns";
 
 type HistoryModelType = {
   transactions: Transaction[];
@@ -7,6 +9,11 @@ type HistoryModelType = {
   addTransaction: Action<HistoryModelType, Transaction>;
   editTransaction: Action<HistoryModelType, Transaction>;
   deleteTransaction: Action<HistoryModelType, number>;
+  recentTransactions: Computed<HistoryModelType, Transaction[]>;
+  getTransactionById: Computed<
+    HistoryModelType,
+    (id: number) => Transaction | undefined
+  >;
 };
 
 const historyModel: HistoryModelType = persist(
@@ -31,6 +38,19 @@ const historyModel: HistoryModelType = persist(
         (trans) => trans.id !== payload,
       );
     }),
+
+    recentTransactions: computed((state) => {
+      const now = Date.now();
+      return [...state.transactions]
+        .sort((a, b) => parseISO(b.date).getTime() - parseISO(a.date).getTime())
+        .filter((transaction) => parseISO(transaction.date).getTime() <= now)
+        .slice(0, 4);
+    }),
+
+    getTransactionById: computed(
+      (state) => (id: number) =>
+        state.transactions.find((transaction) => id === transaction.id),
+    ),
   },
   {
     storage: localStorage,

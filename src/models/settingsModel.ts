@@ -1,5 +1,6 @@
-import { persist, action, type Action } from "easy-peasy";
-import type { CategoryType, CurrencyType } from "../types";
+import { persist, action, computed } from "easy-peasy";
+import type { Action, Computed } from "easy-peasy";
+import type { CategoryType, CurrencyType, SymbolType } from "../types";
 
 type SettingsModelType = {
   currency: CurrencyType;
@@ -10,6 +11,7 @@ type SettingsModelType = {
   setStartDate: Action<SettingsModelType, string>;
   defaultCategory: CategoryType;
   setDefaultCategory: Action<SettingsModelType, CategoryType>;
+  symbol: Computed<SettingsModelType, SymbolType>;
 };
 
 const settingsModel: SettingsModelType = persist({
@@ -17,18 +19,25 @@ const settingsModel: SettingsModelType = persist({
   setCurrency: action((state, payload) => {
     state.currency = payload;
   }),
+
   isDark: false,
   setIsDark: action((state, payload) => {
     state.isDark = payload;
   }),
+
   startDate: "",
   setStartDate: action((state, payload) => {
     state.startDate = payload;
   }),
+
   defaultCategory: "food",
   setDefaultCategory: action((state, payload) => {
     state.defaultCategory = payload;
   }),
+
+  symbol: computed((state) =>
+    state.currency === "USD" ? "$" : state.currency === "EUR" ? "€" : "₦",
+  ),
 });
 
 export default settingsModel;
