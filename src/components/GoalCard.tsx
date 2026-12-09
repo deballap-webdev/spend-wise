@@ -1,26 +1,32 @@
 import { useState } from "react";
-import { useStoreActions, useStoreState } from "easy-peasy";
+import { useStoreActions, useStoreState } from "../store";
 import { LuTarget } from "react-icons/lu";
 import { format, parseISO } from "date-fns";
-import EditGoal from "../components/modals/EditGoal";
+import EditGoal from "./modals/EditGoal";
 import Delete from "./modals/Delete";
 import AddContribution from "./modals/AddContribution";
 import convCurrency from "../utils/convCurrency";
 import DeleteButton from "./buttons/DeleteButton";
 import EditButton from "./buttons/EditButton";
-const GoalCard = ({ goal }) => {
-  const symbol = useStoreState((state) => state.symbol);
+import type { Goal } from "../types";
+
+type PropType = {
+  goal: Goal;
+};
+
+const GoalCard = ({ goal }: PropType) => {
+  const symbol = useStoreState((state) => state.settings.symbol);
   const percent = (goal.savedAmount / goal.targetAmount) * 100;
   const [isEditGoalOpen, setIsEditGoalOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const deleteGoal = useStoreActions((actions) => actions.targets.deleteGoal);
   const dateTime = parseISO(goal.targetDate);
   const [isAddContOpen, setIsAddContOpen] = useState(false);
-  const latestDate = useStoreState((state) => state.latestDate);
+  const latestDate = useStoreState((state) => state.ratesCache.latestDate);
   const cache = useStoreState((state) => state.ratesCache.cache);
   const currency = useStoreState((state) => state.settings.currency);
-  const rateToUSD = cache[latestDate][goal.currency];
-  const targetRate = cache[latestDate][currency];
+  const rateToUSD = latestDate ? cache[latestDate][goal.currency] : 1;
+  const targetRate = latestDate ? cache[latestDate][currency] : 1;
   const convTargetAmount = convCurrency(
     goal.targetAmount,
     currency,

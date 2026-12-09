@@ -1,29 +1,33 @@
 import useActiveComponent from "../hooks/useActiveOutlet";
 import { useState } from "react";
-import { useStoreState, useStoreRehydrated } from "easy-peasy";
+import { useStoreRehydrated } from "easy-peasy";
 import { isThisWeek, isThisMonth, isToday } from "date-fns";
 import { LuSearch, LuDownload } from "react-icons/lu";
 import TransactionList from "../components/TransactionList";
 import TransactionForm from "../components/modals/TransactionForm";
 import Select from "../components/Select";
 import { parseISO } from "date-fns";
-import properCase from "../utils/properCase"
+import properCase from "../utils/properCase";
 import Loading from "../components/empty/Loading";
 import useEscapeModal from "../hooks/useEscapeModal";
 import exportToCSV from "../utils/CSV";
+import { useStoreState } from "../store";
+
 const Transactions = () => {
   useActiveComponent("Transactions");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const typeArray = useStoreState((state) => state.typeArray);
   const categoryArray = useStoreState((state) => state.categoryArray);
-  const transactions = useStoreState((state) => state.transactionsSortedByDate);
+  const transactions = useStoreState(
+    (state) => state.history.transactionsSortedByDate,
+  );
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All Categories");
   const [type, setType] = useState("All Types");
   const [dateRange, setDateRange] = useState("All Dates");
-  const symbol = useStoreState(state => state.symbol)
-  const isRehydrated = useStoreRehydrated()
-  useEscapeModal(isModalOpen, setIsModalOpen)
+  const symbol = useStoreState((state) => state.symbol);
+  const isRehydrated = useStoreRehydrated();
+  useEscapeModal(isModalOpen, setIsModalOpen);
   const [pageNumber, setPageNumber] = useState(1);
   const filteredTransactions = transactions.filter((transaction) => {
     const matchesSearch =
@@ -56,12 +60,10 @@ const Transactions = () => {
     setSearch(e.target.value);
   };
 
-
-  if (!isRehydrated) return <Loading />
+  if (!isRehydrated) return <Loading />;
 
   return (
-
-    <main className="bg-BODY-BG flex grow flex-col gap-4 px-4 pt-4 pb-12 min-h-screen  ">
+    <main className="bg-BODY-BG flex min-h-screen grow flex-col gap-4 px-4 pt-4 pb-12">
       <div className="flex flex-wrap items-center justify-between gap-y-2">
         <div>
           <h2 className="text-[1.5rem] font-bold">Transactions</h2>
@@ -70,18 +72,19 @@ const Transactions = () => {
           </p>
         </div>
         <div className="flex">
-          <button onClick={() => exportToCSV(filteredTransactions, symbol)} className="border-BORDER mr-3 flex flex-row items-center gap-1 rounded-md border px-2 py-1 shadow hover:bg-LIGHT-GREEN hover:text-GREEN cursor-pointer" title="export to csv">
+          <button
+            onClick={() => exportToCSV(filteredTransactions, symbol)}
+            className="border-BORDER hover:bg-LIGHT-GREEN hover:text-GREEN mr-3 flex cursor-pointer flex-row items-center gap-1 rounded-md border px-2 py-1 shadow"
+            title="export to csv"
+          >
             <LuDownload /> Export
           </button>
-          <button
-            className="green-button"
-            onClick={() => setIsModalOpen(true)}
-          >
+          <button className="green-button" onClick={() => setIsModalOpen(true)}>
             + Add Transaction
           </button>
         </div>
       </div>
-      <div className="flex flex-wrap gap-3 md:flex-nowrap max-w-screen">
+      <div className="flex max-w-screen flex-wrap gap-3 md:flex-nowrap">
         <div className="bg-CARD-BG focus border-BORDER flex h-10 min-w-2/5 grow items-center rounded-md border px-3 focus-within:outline-1">
           <LuSearch />
           <input
@@ -89,7 +92,7 @@ const Transactions = () => {
             name="transactions"
             id="transaction"
             placeholder="Search transactions.."
-            className="w-full px-4 py-2 focus:outline-0 search"
+            className="search w-full px-4 py-2 focus:outline-0"
             value={search}
             onChange={(e) => handleFilter(e)}
           />
@@ -119,7 +122,11 @@ const Transactions = () => {
           />
         </div>
       </div>
-      <TransactionList transactions={filteredTransactions} pageNumber={pageNumber} setPageNumber={setPageNumber} />
+      <TransactionList
+        transactions={filteredTransactions}
+        pageNumber={pageNumber}
+        setPageNumber={setPageNumber}
+      />
       {isModalOpen && <TransactionForm setIsModalOpen={setIsModalOpen} />}
     </main>
   );

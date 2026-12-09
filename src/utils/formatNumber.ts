@@ -1,6 +1,6 @@
 import type { SymbolType } from "../types";
 
-const formatNumber = (value: number, symbol: SymbolType) => {
+const formatNumber = (value: number, symbol: SymbolType): string => {
   if (value === 0) return `${symbol}0`;
   const absNum = Math.abs(value);
   const tiers = [

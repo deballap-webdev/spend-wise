@@ -86,8 +86,10 @@ const getMonthlyTotals = (
   const monthlyTotalsClone = deepClone(monthlyTotals);
   validTrans.forEach((tran) => {
     const myDate = new Date(tran.date);
+
     const targetRate =
       tran.currency === "USD" ? 1 : rates[tran.date][tran.currency];
+
     const month = monthArray[myDate.getMonth()];
 
     monthlyTotalsClone[month as keyof typeof monthlyTotalsClone][tran.type] +=

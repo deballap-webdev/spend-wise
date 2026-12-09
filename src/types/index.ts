@@ -31,7 +31,7 @@ export interface Budget {
   id: number;
   category: CategoryType;
   limit: number;
-  curremcy: CurrencyType;
+  currency: CurrencyType;
 }
 
 export interface Goal {

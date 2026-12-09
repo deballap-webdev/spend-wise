@@ -19,14 +19,14 @@ import uiModel from "./models/uiModel";
 
 import type { CategoryType, TransactionType } from "./types";
 
-type CategoryArrayItem = {
+export type CategoryArrayItem = {
   [K in CategoryType]: {
     value: K;
     label: Capitalize<K>;
   };
 }[CategoryType];
 
-type TypeArrayItem = {
+export type TypeArrayItem = {
   [K in TransactionType]: {
     value: K;
     label: Capitalize<K>;
@@ -120,7 +120,7 @@ export default createStore<StoreModel>({
     return parseFloat(totalInCurrency.toFixed(2));
   }),
 
-  getPercentExpenseInCycle: computed((state) => (category: CategoryType) => {
+  getPercentExpenseInCycle: computed((state) => (category) => {
     const totalExpense = state.getTotalAmountInCycle("expense");
     if (totalExpense === 0) return 0;
     return (state.getTotalForCategoryInCycle(category) / totalExpense) * 100;

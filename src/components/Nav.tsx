@@ -10,13 +10,15 @@ import {
   LuArrowLeft,
 } from "react-icons/lu";
 import NavLink from "./NavLink";
-import { useStoreActions, useStoreState } from "easy-peasy";
+import { useStoreActions, useStoreState } from "../store";
 import useEscapeModal from "../hooks/useEscapeModal";
 const Nav = () => {
-  const isCollapsed = useStoreState((state) => state.isCollapsed);
-  const setIsCollapsed = useStoreActions((actions) => actions.setIsCollapsed);
-  const isNavOpen = useStoreState((state) => state.isNavOpen);
-  const setIsNavOpen = useStoreActions((actions) => actions.setIsNavOpen);
+  const isCollapsed = useStoreState((state) => state.ui.isCollapsed);
+  const setIsCollapsed = useStoreActions(
+    (actions) => actions.ui.setIsCollapsed,
+  );
+  const isNavOpen = useStoreState((state) => state.ui.isNavOpen);
+  const setIsNavOpen = useStoreActions((actions) => actions.ui.setIsNavOpen);
   useEscapeModal(isNavOpen, setIsNavOpen);
   return (
     <div
