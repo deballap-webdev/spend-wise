@@ -1,20 +1,22 @@
-import { useStoreState, useStoreRehydrated } from "easy-peasy";
+import { useStoreRehydrated } from "easy-peasy";
 import useActiveComponent from "../hooks/useActiveOutlet";
 import GoalCard from "../components/GoalCard";
 import CreateGoal from "../components/modals/CreateGoal";
 import EmptyGoal from "../components/empty/EmptyGoal";
 import { useState } from "react";
 import Loading from "../components/empty/Loading";
+import { useStoreState } from "../store";
+
 const Goals = () => {
   useActiveComponent("Goals");
   const goals = useStoreState((state) => state.targets.goals);
   const [isCreateGoalOpen, setIsCreateGoalOpen] = useState(false);
-  const isRehydrated = useStoreRehydrated()
-  if (!isRehydrated) return <Loading />
-  console.log(goals)
+  const isRehydrated = useStoreRehydrated();
+  if (!isRehydrated) return <Loading />;
+  console.log(goals);
   return (
-    <main className="bg-BODY-BG min-h-screen flex grow flex-col gap-4 px-6 pt-4 pb-12">
-      <div className="flex items-center  justify-between">
+    <main className="bg-BODY-BG flex min-h-screen grow flex-col gap-4 px-6 pt-4 pb-12">
+      <div className="flex items-center justify-between">
         <div>
           <h2 className="text-[1.5rem] font-bold">Savings Goals</h2>
           <p className="text-[0.7rem]">
@@ -22,7 +24,8 @@ const Goals = () => {
           </p>
         </div>
         <button
-          className="green-button text-nowrap" onClick={() => setIsCreateGoalOpen(true)}
+          className="green-button text-nowrap"
+          onClick={() => setIsCreateGoalOpen(true)}
         >
           + Create Goal
         </button>
@@ -34,7 +37,9 @@ const Goals = () => {
           </div>
         ))}
       </div>
-      {goals.length === 0 && <EmptyGoal setIsCreateGoalOpen={setIsCreateGoalOpen} />}
+      {goals.length === 0 && (
+        <EmptyGoal setIsCreateGoalOpen={setIsCreateGoalOpen} />
+      )}
       {isCreateGoalOpen && (
         <CreateGoal setIsCreateGoalOpen={setIsCreateGoalOpen} />
       )}

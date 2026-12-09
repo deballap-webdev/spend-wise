@@ -1,19 +1,20 @@
 import { action, type Action } from "easy-peasy";
 
-type ActiveOutlet =
+export type ActiveOutlet =
   "Dashboard" | "Goals" | "Settings" | "Budgets" | "Transactions" | "Analytics";
-type UiModelType = {
+
+interface UiModelType {
   isCollapsed: boolean;
   setIsCollapsed: Action<UiModelType, boolean>;
-  activeOutlet: ActiveOutlet;
-  setActiveOutlet: Action<UiModelType, ActiveOutlet>;
+  activeOutlet: ActiveOutlet | null;
+  setActiveOutlet: Action<UiModelType, ActiveOutlet | null>;
   isLoading: boolean;
   setIsLoading: Action<UiModelType, boolean>;
   fetchError: null | string;
   setFetchError: Action<UiModelType, null | string>;
   isNavOpen: boolean;
   setIsNavOpen: Action<UiModelType, boolean>;
-};
+}
 
 const uiModel: UiModelType = {
   isCollapsed: false,

@@ -1,4 +1,9 @@
-import { createStore, computed, type Computed } from "easy-peasy";
+import {
+  createStore,
+  computed,
+  type Computed,
+  createTypedHooks,
+} from "easy-peasy";
 
 import filterTransByBudgetCycle, {
   getTransInPrevCycle,
@@ -28,7 +33,7 @@ type TypeArrayItem = {
   };
 }[TransactionType];
 
-interface StoreModel {
+export interface StoreModel {
   getTotalAmountInCycle: Computed<
     StoreModel,
     (type: TransactionType, prev?: boolean) => number
@@ -164,6 +169,9 @@ export default createStore<StoreModel>({
     return parseFloat((thisCycleIncome - prevCycleIncome).toFixed(2));
   }),
 });
+
+export const { useStoreActions, useStoreState, useStoreDispatch, useStore } =
+  createTypedHooks<StoreModel>();
 
 // isLoading: false,
 // setIsLoading: action((state, payload) => { state.isLoading = payload }),

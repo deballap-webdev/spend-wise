@@ -10,6 +10,7 @@ type HistoryModelType = {
   editTransaction: Action<HistoryModelType, Transaction>;
   deleteTransaction: Action<HistoryModelType, number>;
   recentTransactions: Computed<HistoryModelType, Transaction[]>;
+  transactionsSortedByDate: Computed<HistoryModelType, Transaction[]>;
   getTransactionById: Computed<
     HistoryModelType,
     (id: number) => Transaction | undefined
@@ -48,9 +49,15 @@ const historyModel: HistoryModelType = persist(
     }),
 
     getTransactionById: computed(
-      (state) => (id: number) =>
+      (state) => (id) =>
         state.transactions.find((transaction) => id === transaction.id),
     ),
+
+    transactionsSortedByDate: computed((state) => [
+      ...state.transactions.sort(
+        (a, b) => parseISO(b.date).getTime() - parseISO(a.date).getTime(),
+      ),
+    ]),
   },
   {
     storage: localStorage,

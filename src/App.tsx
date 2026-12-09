@@ -8,7 +8,6 @@ import Settings from "./pages/Settings";
 import Budgets from "./pages/Budgets";
 import Missing from "./components/Missing";
 const App = () => {
-
   return (
     <div className="min-h-screen w-full">
       <Routes>
