@@ -1,14 +1,23 @@
 import { LuTrash2 } from "react-icons/lu";
 import useEscapeModal from "../../hooks/useEscapeModal";
 import Xbutton from "../buttons/Xbutton";
-const Delete = ({
+
+type DeletePropsType<T> = {
+  description: string;
+  setIsDeleteOpen: (b: boolean) => void;
+  deleteFunction: (p: T) => void;
+  functionParam: T;
+  headText: string;
+};
+
+const Delete = <T,>({
   description,
   setIsDeleteOpen,
   deleteFunction,
   functionParam,
   headText,
-}) => {
-  useEscapeModal(true, setIsDeleteOpen)
+}: DeletePropsType<T>) => {
+  useEscapeModal(true, setIsDeleteOpen);
 
   return (
     <div

@@ -1,31 +1,46 @@
 import { LuCheck } from "react-icons/lu";
 import handleAmount from "../../utils/handleAmount";
-import { useState } from "react";
-import { useStoreActions, useStoreState } from "easy-peasy";
+import { useStoreActions, useStoreState } from "../../store";
 import useEscapeModal from "../../hooks/useEscapeModal";
 import Xbutton from "../buttons/Xbutton";
-const CreateGoal = ({ setIsCreateGoalOpen }) => {
-  const [targetAmount, setTargetAmount] = useState("");
-  const [savedAmount, setSavedAmount] = useState("");
-  const [name, setName] = useState("");
-  const [targetDate, setTargetDate] = useState("");
+import { GoalSchema } from "../../schemas/formSchema";
+import type z from "zod";
+import { Controller, useForm, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+type GoalInput = z.input<typeof GoalSchema>;
+type GoalOutput = z.output<typeof GoalSchema>;
+
+type PropsType = {
+  setIsCreateGoalOpen: (b: boolean) => void;
+};
+
+const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
+  const {
+    control,
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm<GoalInput, unknown, GoalOutput>({
+    resolver: zodResolver(GoalSchema),
+  });
+
   const addGoal = useStoreActions((actions) => actions.targets.addGoal);
-  const currency = useStoreState(state => state.settings.currency)
-  const symbol = useStoreState(state => state.symbol)
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const currency = useStoreState((state) => state.settings.currency);
+  const symbol = useStoreState((state) => state.settings.symbol);
+
+  const onSubmit: SubmitHandler<GoalOutput> = async (data) => {
     const newGoal = {
-      targetAmount,
-      name,
-      targetDate,
-      savedAmount,
-      currency,
+      ...data,
       id: Date.now(),
+      currency,
     };
+
     addGoal(newGoal);
     setIsCreateGoalOpen(false);
   };
-  useEscapeModal(true, setIsCreateGoalOpen)
+
+  useEscapeModal(true, setIsCreateGoalOpen);
   return (
     <div
       className="backDrop"
@@ -36,8 +51,8 @@ const CreateGoal = ({ setIsCreateGoalOpen }) => {
       }}
     >
       <form
-        className="bg-BODY-BG flex min-w-max w-50  flex-col gap-3 rounded-md p-2"
-        onSubmit={(e) => handleSubmit(e)}
+        className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-2"
+        onSubmit={() => handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">
           <h3 className="font-bold">Create Goal</h3>
@@ -54,11 +69,9 @@ const CreateGoal = ({ setIsCreateGoalOpen }) => {
           <input
             type="text"
             id="goalName"
-            name="goalName"
             placeholder="e.g Emergency Fund"
             className="SSborder-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            {...register("name")}
           />
         </div>
         <div className="flex gap-3">
@@ -66,30 +79,41 @@ const CreateGoal = ({ setIsCreateGoalOpen }) => {
             <label htmlFor="targetAmount" className="text-[0.8rem] font-medium">
               Target Amount {`(${symbol})`}
             </label>
-            <input
-              type="text"
-              id="targetAmount"
+            <Controller
+              control={control}
               name="targetAmount"
-              placeholder="0.00"
-              className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
-              required
-              value={targetAmount}
-              onChange={(e) => setTargetAmount(handleAmount(e))}
+              render={({ field }) => (
+                <input
+                  type="text"
+                  id="targetAmount"
+                  name="targetAmount"
+                  placeholder="0.00"
+                  className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
+                  required
+                  value={field.value}
+                  onChange={(e) => field.onChange(handleAmount(e))}
+                />
+              )}
             />
           </div>
           <div className="flex w-1/2 flex-col gap-1">
             <label htmlFor="savedAmount" className="text-[0.8rem] font-medium">
               Current Saved Amount {`(${symbol})`}
             </label>
-            <input
-              type="text"
-              id="savedAmount"
+            <Controller
+              control={control}
               name="savedAmount"
-              placeholder="0"
-              className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
-              required
-              value={savedAmount}
-              onChange={(e) => setSavedAmount(handleAmount(e))}
+              render={({ field }) => (
+                <input
+                  type="text"
+                  id="savedAmount"
+                  placeholder="0"
+                  className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
+                  required
+                  value={field.value}
+                  onChange={(e) => field.onChange(handleAmount(e))}
+                />
+              )}
             />
           </div>
         </div>
@@ -99,23 +123,20 @@ const CreateGoal = ({ setIsCreateGoalOpen }) => {
           </label>
           <input
             type="date"
-            name="targetDate"
             id="targetDate"
             className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
-            value={targetDate}
-            onChange={(e) => setTargetDate(e.target.value)}
+            {...register("targetDate")}
           />
         </div>
         <div className="flex justify-end gap-2">
           <button
-            className="white-button" type="button"
+            className="white-button"
+            type="button"
             onClick={() => setIsCreateGoalOpen(false)}
           >
             Cancel
           </button>
-          <button
-            className="green-button" type="submit"
-          >
+          <button className="green-button" type="submit">
             <LuCheck />
             Create Goal
           </button>

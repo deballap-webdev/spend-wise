@@ -1,17 +1,19 @@
 import SummaryCard from "./SummaryCard";
 import { LuWallet, LuArrowDown, LuArrowUp } from "react-icons/lu";
-import { useStoreState } from "easy-peasy";
+import { useStoreState } from "../store";
 
 const SummaryCardWrapper = () => {
-  const symbol = useStoreState((state) => state.symbol);
-  const getTotalAmountInCycle = useStoreState((state) => state.getTotalAmountInCycle);
+  const symbol = useStoreState((state) => state.settings.symbol);
+  const getTotalAmountInCycle = useStoreState(
+    (state) => state.getTotalAmountInCycle,
+  );
   const totalExpenses = getTotalAmountInCycle("expense");
   const totalIncome = getTotalAmountInCycle("income");
-  const changeInBal = useStoreState(state => state.changeInBal)
-  const changeInIncome = useStoreState(state => state.changeInIncome)
-  const changeInExpense = useStoreState(state => state.changeInExpense)
+  const changeInBal = useStoreState((state) => state.changeInBal);
+  const changeInIncome = useStoreState((state) => state.changeInIncome);
+  const changeInExpense = useStoreState((state) => state.changeInExpense);
   return (
-    <div className="flex w-full flex-row gap-3 flex-wrap">
+    <div className="flex w-full flex-row flex-wrap gap-3">
       <SummaryCard
         text="Total Balance"
         amount={`${symbol}${(totalIncome - totalExpenses).toLocaleString()}`}

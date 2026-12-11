@@ -13,6 +13,8 @@ import useEscapeModal from "../hooks/useEscapeModal";
 import exportToCSV from "../utils/CSV";
 import { useStoreState } from "../store";
 
+type DateFilterType = "All Dates" | "Today" | "This Week" | "This Month";
+
 const Transactions = () => {
   useActiveComponent("Transactions");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -24,8 +26,8 @@ const Transactions = () => {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All Categories");
   const [type, setType] = useState("All Types");
-  const [dateRange, setDateRange] = useState("All Dates");
-  const symbol = useStoreState((state) => state.symbol);
+  const [dateRange, setDateRange] = useState<DateFilterType>("All Dates");
+  const symbol = useStoreState((state) => state.settings.symbol);
   const isRehydrated = useStoreRehydrated();
   useEscapeModal(isModalOpen, setIsModalOpen);
   const [pageNumber, setPageNumber] = useState(1);
@@ -53,10 +55,13 @@ const Transactions = () => {
       matchesSearch &&
       matchesType &&
       matchesCategory &&
-      matchesDate[properCase(dateRange)]
+      matchesDate[properCase(dateRange) as DateFilterType]
     );
   });
-  const handleFilter = (e) => {
+
+  const handleFilter = (
+    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
     setSearch(e.target.value);
   };
 
@@ -103,12 +108,14 @@ const Transactions = () => {
             allOptionsLabel="All Categories"
             value={category}
             setValue={setCategory}
+            id="catFilter"
           />
           <Select
             options={typeArray}
             allOptionsLabel="All Types"
             value={type}
             setValue={setType}
+            id="typeFilter"
           />
           <Select
             options={[
@@ -119,6 +126,7 @@ const Transactions = () => {
             allOptionsLabel="All Dates"
             value={dateRange}
             setValue={setDateRange}
+            id="dateFilter"
           />
         </div>
       </div>

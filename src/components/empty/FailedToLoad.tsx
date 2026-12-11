@@ -10,7 +10,6 @@ const FailedToLoad = () => {
       </p>
 
       <div className="mt-4 flex gap-2">
-        {" "}
         <button
           className="bg-GREEN rounded-md px-2 py-0.5 text-white"
           onClick={() => location.reload()}
