@@ -39,7 +39,7 @@ const SummaryCard = ({
           vs last cycle
         </p>
       ) : (
-        <p className="text-[0.8rem]">No data for pior cycle</p>
+        <p className="text-[0.8rem]">No data for prior cycle</p>
       )}
     </div>
   );

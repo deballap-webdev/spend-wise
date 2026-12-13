@@ -25,7 +25,7 @@ export const TransactionSchema = z.object({
   description: z.string(),
   category: CategorySchema,
   date: z.string(),
-  notes: z.string().optional(),
+  note: z.string().optional(),
 });
 
 export const BudgetSchema = z.object({

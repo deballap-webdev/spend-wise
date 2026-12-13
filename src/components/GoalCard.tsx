@@ -77,7 +77,7 @@ const GoalCard = ({ goal }: PropType) => {
           {symbol}
           {convSavedAmount <= convTargetAmount
             ? (convTargetAmount - convSavedAmount).toLocaleString()
-            : 0}
+            : 0}{" "}
           remaining
         </p>
         <div className="flex justify-between">
@@ -88,8 +88,8 @@ const GoalCard = ({ goal }: PropType) => {
             + Add contribution
           </button>
           <div className="flex">
-            <EditButton editFunction={editFunction} />
-            <DeleteButton setIsDeleteOpen={setIsDeleteOpen} />
+            <EditButton editFunction={editFunction} itemName="" />
+            <DeleteButton setIsDeleteOpen={setIsDeleteOpen} itemName="" />
           </div>
         </div>
       </div>

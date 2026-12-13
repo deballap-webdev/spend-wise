@@ -29,13 +29,12 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
   const currency = useStoreState((state) => state.settings.currency);
   const symbol = useStoreState((state) => state.settings.symbol);
 
-  const onSubmit: SubmitHandler<GoalOutput> = async (data) => {
+  const onSubmit: SubmitHandler<GoalOutput> = (data) => {
     const newGoal = {
       ...data,
       id: Date.now(),
       currency,
     };
-
     addGoal(newGoal);
     setIsCreateGoalOpen(false);
   };
@@ -52,7 +51,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-2"
-        onSubmit={() => handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">
           <h3 className="font-bold">Create Goal</h3>
@@ -90,7 +89,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
                   placeholder="0.00"
                   className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
                   required
-                  value={field.value}
+                  value={field.value ?? ""}
                   onChange={(e) => field.onChange(handleAmount(e))}
                 />
               )}
@@ -110,7 +109,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
                   placeholder="0"
                   className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
                   required
-                  value={field.value}
+                  value={field.value ?? ""}
                   onChange={(e) => field.onChange(handleAmount(e))}
                 />
               )}

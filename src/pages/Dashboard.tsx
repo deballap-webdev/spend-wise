@@ -29,11 +29,6 @@ const Dashboard = () => {
         <div className="min-w-200px grow-2 basis-0">
           <BarChart />
         </div>
-        {goals.length && (
-          <div className="grow basis-0">
-            <GoalCard goal={goals[0]} />{" "}
-          </div>
-        )}
       </div>
     </main>
   );

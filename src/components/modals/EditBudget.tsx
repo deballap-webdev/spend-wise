@@ -78,7 +78,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-3"
-        onSubmit={() => handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">
           <h3 className="font-bold">Edit Budget</h3>
@@ -105,7 +105,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
         </div>
 
         <div className="input-label">
-          <label htmlFor="limit">Monthlt Limit {`(${symbol})`}</label>
+          <label htmlFor="limit">Monthly Limit {`(${symbol})`}</label>
           <Controller
             control={control}
             name="limit"
@@ -114,7 +114,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
                 type="text"
                 name="limit"
                 id="limit"
-                value={field.value}
+                value={field.value ?? ""}
                 onChange={(e) => field.onChange(handleAmount(e))}
               />
             )}

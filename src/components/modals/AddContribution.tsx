@@ -73,7 +73,7 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
     <div className="backDrop">
       <form
         className="bg-BODY-BG flex w-100 flex-col gap-3 rounded-md p-3"
-        onSubmit={() => handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">
           <h3 className="font-bold">Add Contribution</h3>
@@ -95,7 +95,7 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
                 id="contributeAmount"
                 min="0.01"
                 required
-                value={field.value}
+                value={field.value ?? ""}
                 onChange={(e) => field.onChange(handleAmount(e))}
               />
             )}

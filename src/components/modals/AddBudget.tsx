@@ -8,6 +8,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { BudgetSchema } from "../../schemas/formSchema";
+import handleAmount from "../../utils/handleAmount";
 
 type BudgetInputType = z.input<typeof BudgetSchema>;
 type BudgetOutputType = z.output<typeof BudgetSchema>;
@@ -30,7 +31,6 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
     : validCategories[0]?.value || "";
 
   const {
-    register,
     handleSubmit,
     control,
     formState: { errors },
@@ -102,7 +102,18 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
         </div>
         <div className="input-label">
           <label htmlFor="limit">Monthly Limit {`(${symbol})`}</label>
-          <input type="text" id="limit" required {...register("limit")} />
+          <Controller
+            control={control}
+            name="limit"
+            render={({ field }) => (
+              <input
+                type="text"
+                id="limit"
+                value={field.value ?? ""}
+                onChange={(e) => field.onChange(handleAmount(e))}
+              />
+            )}
+          />
         </div>
 
         {exists && (

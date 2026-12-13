@@ -35,8 +35,7 @@ const TransactionItem = ({ transaction }: PropsType) => {
     transaction.rateToUSD,
     targetCurrencyRate,
   ).toLocaleString();
-  console.log(transaction.amount);
-  console.log(convAmount);
+
   const symbol = useStoreState((state) => state.settings.symbol);
   return (
     <div className="bg-CARD-BG border-b-BORDER hover:bg-ICON-BG flex border-collapse justify-between gap-2 border-b p-4 text-[0.78em]">
@@ -79,7 +78,6 @@ const TransactionItem = ({ transaction }: PropsType) => {
         <EditTransaction
           transaction={transaction}
           setIsEditOpen={setIsEditOpen}
-          convAmount={convAmount}
         />
       )}
     </div>

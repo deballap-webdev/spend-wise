@@ -2,7 +2,7 @@ import { LuTarget } from "react-icons/lu";
 import { Link } from "react-router";
 
 type PropsType = {
-  setIsCreateGoalOpen: (b: boolean) => void;
+  setIsCreateGoalOpen?: (b: boolean) => void;
 };
 
 const EmptyGoal = ({ setIsCreateGoalOpen }: PropsType) => {

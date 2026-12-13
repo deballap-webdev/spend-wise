@@ -46,8 +46,11 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
               <LuTriangleAlert /> Budget Exceeded
             </div>
           )}
-          <EditButton editFunction={() => setIsEditBugetOPen(true)} />
-          <DeleteButton setIsDeleteOpen={setIsDeleteOpen} />
+          <EditButton
+            editFunction={() => setIsEditBugetOPen(true)}
+            itemName=""
+          />
+          <DeleteButton setIsDeleteOpen={setIsDeleteOpen} itemName="" />
         </div>
       </div>
       <p className="text-[1.2rem] font-bold">

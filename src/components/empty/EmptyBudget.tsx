@@ -9,7 +9,6 @@ const EmptyBudget = ({ setIsAddBudgetOpen }: PropsType) => {
         Set a limit for your next month of spending
       </p>
       <button className="green-button" onClick={() => setIsAddBudgetOpen(true)}>
-        {" "}
         + Add Budget
       </button>
     </div>

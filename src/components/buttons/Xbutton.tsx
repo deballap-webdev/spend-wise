@@ -1,7 +1,7 @@
 import { LuX } from "react-icons/lu";
 
 type XbuttonPropsType = {
-  disabled?: true;
+  disabled?: boolean;
   closeFunc: () => void;
 };
 

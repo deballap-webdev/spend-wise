@@ -172,38 +172,3 @@ export default createStore<StoreModel>({
 
 export const { useStoreActions, useStoreState, useStoreDispatch, useStore } =
   createTypedHooks<StoreModel>();
-
-// isLoading: false,
-// setIsLoading: action((state, payload) => { state.isLoading = payload }),
-// fetchError: null,
-// setFetchError: action((state, payload) => {
-//   state.fetchError = payload
-// }),
-// isCollapsed: false,
-// setIsCollapsed: action((state, payload) => {
-//   state.isCollapsed = payload;
-// }),
-// activeOutlet: "Dashboard",
-// setActiveOutlet: action((state, payload) => {
-//   state.activeOutlet = payload;
-// }),
-// isNavOpen: false,
-// setIsNavOpen: action((state, payload) => {
-//   state.isNavOpen = payload
-// }),
-// latestDate: computed(state => Object.keys(state.ratesCache.cache).sort().pop()),
-// recentTransactions: computed((state) => {
-//  const now = Date.now()
-//  return [...state.history.transactions].sort(
-//    (a, b) => parseISO(b.date).getTime() - parseISO(a.date).getTime(),
-//  ).filter(
-//   (transaction) => parseISO(transaction.date).getTime() <= now,
-//  )
-//    .slice(0, 4)
-// },
-// ),
-// transactionsSortedByDate: computed((state) =>
-//   [...state.history.transactions].sort(
-//     (a, b) => parseISO(b.date).getTime() - parseISO(a.date).getTime(),
-//   ),
-// ),

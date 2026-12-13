@@ -75,7 +75,7 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-2"
-        onSubmit={() => handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">
           <h3 className="font-bold">Edit Goal</h3>
@@ -83,7 +83,7 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
         </div>
 
         <p className="text-LIGHT-TEXT -mt-2 text-[0.8rem]">
-          Agjust your savings goal
+          Adjust your savings goal
         </p>
         <div className="flex flex-col gap-1">
           <label htmlFor="goalName" className="text-[0.8rem] font-medium">
@@ -113,7 +113,7 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
                   placeholder="0.00"
                   className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
                   required
-                  value={field.value}
+                  value={field.value ?? ""}
                   onChange={(e) => field.onChange(handleAmount(e))}
                 />
               )}
@@ -134,7 +134,7 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
                   placeholder="0"
                   className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
                   required
-                  value={field.value}
+                  value={field.value ?? ""}
                   onChange={(e) => field.onChange(handleAmount(e))}
                 />
               )}
