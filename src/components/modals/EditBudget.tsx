@@ -11,6 +11,7 @@ import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { BudgetSchema } from "../../schemas/formSchema";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type BudgetInput = z.input<typeof BudgetSchema>;
 type BudgetOutput = z.output<typeof BudgetSchema>;
@@ -22,6 +23,7 @@ type PropsType = {
 };
 
 const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const {
     control,
     handleSubmit,
@@ -75,6 +77,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsEditBudgetOpen(false);
       }}
+      ref={modalRef}
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-3"

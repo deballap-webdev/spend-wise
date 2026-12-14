@@ -12,6 +12,7 @@ import {
 import NavLink from "./NavLink";
 import { useStoreActions, useStoreState } from "../store";
 import useEscapeModal from "../hooks/useEscapeModal";
+import useFocusTrap from "../hooks/useFocusTrap";
 const Nav = () => {
   const isCollapsed = useStoreState((state) => state.ui.isCollapsed);
   const setIsCollapsed = useStoreActions(
@@ -19,6 +20,7 @@ const Nav = () => {
   );
   const isNavOpen = useStoreState((state) => state.ui.isNavOpen);
   const setIsNavOpen = useStoreActions((actions) => actions.ui.setIsNavOpen);
+  const modalRef = useFocusTrap(isNavOpen);
   useEscapeModal(isNavOpen, setIsNavOpen);
   return (
     <div
@@ -26,9 +28,10 @@ const Nav = () => {
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsNavOpen(false);
       }}
+      ref={modalRef}
     >
       <nav
-        className={`bg-NAV-BG absolute min-h-screen w-fit scrollbar-none flex-col justify-between overflow-y-auto px-3 py-4 sm:relative ${isNavOpen ? "flex" : "hidden sm:flex"}`}
+        className={`bg-NAV-BG absolute z-50 min-h-screen w-fit scrollbar-none flex-col justify-between overflow-y-auto px-3 py-4 sm:relative ${isNavOpen ? "flex" : "hidden sm:flex"}`}
       >
         <div className="flex flex-col items-center justify-start gap-1">
           <div className="mb-2 flex h-20 items-center gap-4 text-white">
@@ -68,9 +71,8 @@ const Nav = () => {
           </div>
         </div>
       </nav>
-
       <button
-        className={`border-BORDER cursor-button absolute top-18 -right-4 flex h-6 w-6 items-center justify-center rounded-[50%] border bg-white ${isCollapsed ? "rotate-180" : "rotate-0"}`}
+        className={`border-BORDER cursor-button absolute top-18 ${!isNavOpen ? "-right-4" : isCollapsed && isNavOpen ? "left-34" : "left-64"} z-100 flex h-6 w-6 items-center justify-center rounded-[50%] border bg-white ${isCollapsed ? "rotate-180" : "rotate-0"}`}
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
         <LuArrowLeft title={isCollapsed ? "open nav-menu" : "close nav-menu"} />

@@ -1,6 +1,7 @@
 import { LuTrash2 } from "react-icons/lu";
 import useEscapeModal from "../../hooks/useEscapeModal";
 import Xbutton from "../buttons/Xbutton";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type DeletePropsType<T> = {
   description: string;
@@ -17,6 +18,7 @@ const Delete = <T,>({
   functionParam,
   headText,
 }: DeletePropsType<T>) => {
+  const modalRef = useFocusTrap(true);
   useEscapeModal(true, setIsDeleteOpen);
 
   return (
@@ -25,6 +27,7 @@ const Delete = <T,>({
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsDeleteOpen(false);
       }}
+      ref={modalRef}
     >
       <div className="bg-BODY-BG flex flex-col gap-3 rounded-md p-3">
         <div className="flex justify-between">

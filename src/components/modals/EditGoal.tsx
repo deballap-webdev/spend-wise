@@ -9,6 +9,7 @@ import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { GoalSchema } from "../../schemas/formSchema";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type PropsType = {
   setIsEditGoalOpen: (b: boolean) => void;
@@ -19,6 +20,7 @@ type GoalInput = z.input<typeof GoalSchema>;
 type GoalOutput = z.output<typeof GoalSchema>;
 
 const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const convAmount = (amount: number) =>
     convCurrency(Number(amount), goal.currency, targetRate, rateToUSD);
   const currency = useStoreState((state) => state.settings.currency);
@@ -72,6 +74,7 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsEditGoalOpen(false);
       }}
+      ref={modalRef}
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-2"

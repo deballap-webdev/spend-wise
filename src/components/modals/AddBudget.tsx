@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { BudgetSchema } from "../../schemas/formSchema";
 import handleAmount from "../../utils/handleAmount";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type BudgetInputType = z.input<typeof BudgetSchema>;
 type BudgetOutputType = z.output<typeof BudgetSchema>;
@@ -17,6 +18,7 @@ type PropsType = {
 };
 
 const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const getFilteredCategories = useStoreState(
     (state) => state.getFilteredCategories,
   );
@@ -73,6 +75,7 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsAddBudgetOpen(false);
       }}
+      ref={modalRef}
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-3"

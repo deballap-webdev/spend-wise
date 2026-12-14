@@ -12,6 +12,7 @@ import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { TransactionSchema } from "../../schemas/formSchema";
 import type z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type PropsType = {
   transaction: Transaction;
@@ -22,6 +23,7 @@ type TransactionInput = z.input<typeof TransactionSchema>;
 type TransactionOutput = z.output<typeof TransactionSchema>;
 
 const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const currency = useStoreState((state) => state.settings.currency);
   const ratesCache = useStoreState((state) => state.ratesCache.cache);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
@@ -123,6 +125,7 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
       onClick={(e) => {
         if (e.target === e.currentTarget && !isSubmitting) setIsEditOpen(false);
       }}
+      ref={modalRef}
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-3"

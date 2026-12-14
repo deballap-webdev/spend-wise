@@ -11,6 +11,7 @@ import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TransactionSchema } from "../../schemas/formSchema";
 import type z from "zod";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type PropsType = {
   setIsModalOpen: (b: boolean) => void;
@@ -20,6 +21,7 @@ type TransactionInput = z.input<typeof TransactionSchema>;
 type TransactionOutput = z.output<typeof TransactionSchema>;
 
 const TransactionForm = ({ setIsModalOpen }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const symbol = useStoreState((state) => state.settings.symbol);
   const getFilteredCategories = useStoreState(
     (state) => state.getFilteredCategories,
@@ -114,6 +116,7 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
         if (e.target === e.currentTarget && !isSubmitting)
           setIsModalOpen(false);
       }}
+      ref={modalRef}
     >
       <form
         className="bg-BODY-BG fixed top-5 mx-auto flex min-w-75 flex-col gap-3 rounded-md px-4 py-2 md:w-100"

@@ -7,6 +7,7 @@ import { GoalSchema } from "../../schemas/formSchema";
 import type z from "zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type GoalInput = z.input<typeof GoalSchema>;
 type GoalOutput = z.output<typeof GoalSchema>;
@@ -16,6 +17,7 @@ type PropsType = {
 };
 
 const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const {
     control,
     register,
@@ -48,6 +50,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
           setIsCreateGoalOpen(false);
         }
       }}
+      ref={modalRef}
     >
       <form
         className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-2"

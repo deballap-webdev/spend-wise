@@ -8,6 +8,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { ContributionSchema } from "../../schemas/formSchema";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 type PropsType = {
   goal: Goal;
@@ -18,6 +19,7 @@ type ContributionInput = z.input<typeof ContributionSchema>;
 type ContributionOutput = z.output<typeof ContributionSchema>;
 
 const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
+  const modalRef = useFocusTrap(true);
   const {
     control,
     handleSubmit,
@@ -62,7 +64,7 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
 
   useEscapeModal(true, setIsAddContOpen);
   return (
-    <div className="backDrop">
+    <div className="backDrop" ref={modalRef}>
       <form
         className="bg-BODY-BG flex w-100 flex-col gap-3 rounded-md p-3"
         onSubmit={handleSubmit(onSubmit)}

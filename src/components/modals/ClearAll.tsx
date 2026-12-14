@@ -1,3 +1,4 @@
+import useFocusTrap from "../../hooks/useFocusTrap";
 import { useStoreActions } from "../../store";
 import Xbutton from "../buttons/Xbutton";
 
@@ -6,6 +7,7 @@ type ClearAllPropsType = {
 };
 
 const ClearAll = ({ setIsClearAllOpen }: ClearAllPropsType) => {
+  const modalRef = useFocusTrap(true);
   const setTransactions = useStoreActions(
     (actions) => actions.history.setTransactions,
   );
@@ -20,7 +22,7 @@ const ClearAll = ({ setIsClearAllOpen }: ClearAllPropsType) => {
     setIsClearAllOpen(false);
   };
   return (
-    <div className="backDrop">
+    <div className="backDrop" ref={modalRef}>
       <div className="bg-BODY-BG flex w-100 flex-col gap-2 rounded-md p-3">
         <div className="flex justify-between">
           <p className="font-bold">Clear all finance data?</p>
