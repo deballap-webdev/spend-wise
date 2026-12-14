@@ -47,12 +47,11 @@ const GoalCard = ({ goal }: PropType) => {
 
   return (
     <div className="">
-      <div className="bg-LIGHT-GREEN text-GREEN2 flex h-25 items-center justify-center rounded-tl-md rounded-tr-md text-[5rem]">
+      <div className="bg-LIGHT-GREEN border-BORDER text-GREEN2 flex h-25 items-center justify-center rounded-tl-xl rounded-tr-xl border-x border-t text-[5rem]">
         <LuTarget />
       </div>
-      <div className="bg-CARD-BG roounded-br-md flex flex-col gap-3 rounded-bl-md px-3 py-3">
+      <div className="bg-CARD-BG border-BORDER flex flex-col gap-3 rounded-br-xl rounded-bl-xl border-x border-b px-3 py-3">
         <div className="flex justify-between">
-          {" "}
           <p className="font-bold">{goal.name}</p>
           <p className="bg-BORDER text-GREEN rounded-md px-2 py-0.5 text-[0.8rem] font-medium">
             {status}

@@ -20,7 +20,7 @@ const ExpenseSummary = () => {
   };
 
   return (
-    <div className="bg-CARD-BG border-BORDER rounded-md border p-4">
+    <div className="bg-CARD-BG border-BORDER rounded-[15px] border p-4">
       <h3 className="mr-8">Expenses by Category</h3>
       <div className="flex flex-col gap-3 py-4">
         {categoryArray.map((cat) => (

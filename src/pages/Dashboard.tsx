@@ -4,13 +4,10 @@ import RecentTransactions from "../components/RecentTransactions";
 import ExpenseSummary from "../components/ExpenseSummary";
 import BarChart from "../components/BarChart";
 import { Link } from "react-router";
-import GoalCard from "../components/GoalCard";
-import { useStoreState } from "../store";
 const Dashboard = () => {
-  const goals = useStoreState((state) => state.targets.goals);
   useActiveComponent("Dashboard");
   return (
-    <main className="bg-BODY-BG flex flex-col gap-4 px-4 pt-4 pb-12">
+    <main className="bg-BODY-BG flex min-h-[calc(100vh-80px)] flex-col gap-4 px-4 pt-4 pb-12">
       <h2>Your money, at a glance.</h2>
       <SummaryCardWrapper />
       <div className="flex flex-wrap gap-3">

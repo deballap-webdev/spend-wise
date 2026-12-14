@@ -34,7 +34,7 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
   const convLimit = convCurrency(budget.limit, currency, rateToUSD, targetRate);
   const percent = parseFloat(((amount / convLimit) * 100).toFixed(2));
   return (
-    <div className="bg-CARD-BG border-BORDER flex w-100 flex-col gap-3 rounded-md border p-3">
+    <div className="bg-CARD-BG border-BORDER flex w-100 flex-col gap-3 rounded-[15px] border p-4">
       <div className="flex flex-wrap items-center justify-between">
         <div className="flex items-center gap-3">
           {icon}
@@ -80,7 +80,6 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
           {percent}%
         </p>
         <p className="text-[0.8rem]">
-          {" "}
           {amount <= convLimit
             ? `${symbol}${(convLimit - amount).toLocaleString()} remaining`
             : `${symbol}${(amount - convLimit).toLocaleString()} over budget`}

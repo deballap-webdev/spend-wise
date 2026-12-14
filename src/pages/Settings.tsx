@@ -4,9 +4,11 @@ import DangerZone from "../components/DangerZone";
 const Settings = () => {
   useActiveComponent("Settings");
   return (
-    <main className="bg-BODY-BG grow lg:px-12 md:px-8 px-4 pt-3 pb-12 flex flex-col gap-4 w-full min-h-screen">
+    <main className="bg-BODY-BG flex min-h-[calc(100vh-80px)] w-full grow flex-col gap-4 px-4 pt-3 pb-12 md:px-8 lg:px-12">
       <h2 className="text-[1.3rem] font-bold">Settings</h2>
-      <p className="text-[0.8rem] text-LIGHT-TEXT -mt-3">Make your workspace feel like you</p>
+      <p className="text-LIGHT-TEXT -mt-3 text-[0.8rem]">
+        Make your workspace feel like you
+      </p>
       <Preferences />
       <DangerZone />
     </main>

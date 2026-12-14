@@ -6,7 +6,7 @@ const RecentTransactions = () => {
     (state) => state.history.recentTransactions,
   );
   return (
-    <div className="bg-CARD-BG border-BORDER min-w-fit grow-2 basis-0 rounded-lg border">
+    <div className="bg-CARD-BG border-BORDER min-w-fit grow-2 basis-0 rounded-[15px] border">
       <div className="flex flex-row justify-between p-4">
         <h3 className="font-bold">Recent Transactions</h3>
         <Link

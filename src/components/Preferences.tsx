@@ -24,7 +24,7 @@ const Preferences = () => {
     (actions) => actions.settings.setStartDate,
   );
   return (
-    <div className="bg-CARD-BG border-BORDER max-w-200 rounded-md border">
+    <div className="bg-CARD-BG border-BORDER max-w-200 rounded-[15px] border">
       <div className="border-b-BORDER border-b p-3 font-bold">Preferences</div>
       <div className="border-b-BORDER flex flex-col gap-2 border-b p-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -87,7 +87,7 @@ const Preferences = () => {
           />
         </div>
       </div>
-      <div className="border-b-BORDER flex flex-col gap-2 border-b p-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-[0.8rem] font-bold">
             Default Transaction Category

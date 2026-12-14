@@ -22,7 +22,7 @@ const TransactionList = ({
   const isLastPage = transactions ? endIndex >= transactions.length : false;
   return (
     <div className="overflow-x-auto">
-      <div className="border-BORDER min-w-120 overflow-x-auto rounded-md border">
+      <div className="border-BORDER min-w-120 overflow-x-auto rounded-[15px] border">
         <div className="bg-ICON-BG border-b-BORDER flx flex h-10 border-collapse items-center justify-evenly gap-4 rounded-tl-md rounded-tr-md border-b p-4 text-[0.7rem]">
           <div className="w-3/10">TRANSACTION</div>
           <div className="w-1/5">CATEGORY</div>

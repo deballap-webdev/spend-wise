@@ -22,7 +22,7 @@ const Budgets = () => {
   const isRehydrated = useStoreRehydrated();
   if (!isRehydrated) return <Loading />;
   return (
-    <main className="bg-BODY-BG min-h-screen grow px-4 pt-4 pb-12">
+    <main className="bg-BODY-BG min-h-[calc(100vh-80px)] grow px-4 pt-4 pb-12">
       <div className="flex items-center justify-between">
         <div className="mb-6">
           <h2 className="text-[1.2rem] font-bold">Monthly Budgets</h2>

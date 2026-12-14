@@ -68,7 +68,7 @@ const Transactions = () => {
   if (!isRehydrated) return <Loading />;
 
   return (
-    <main className="bg-BODY-BG flex min-h-screen grow flex-col gap-4 px-4 pt-4 pb-12">
+    <main className="bg-BODY-BG flex min-h-[calc(100vh-80px)] grow flex-col gap-4 px-4 pt-4 pb-12">
       <div className="flex flex-wrap items-center justify-between gap-y-2">
         <div>
           <h2 className="text-[1.5rem] font-bold">Transactions</h2>

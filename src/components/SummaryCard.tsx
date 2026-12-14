@@ -18,7 +18,7 @@ const SummaryCard = ({
 }: SummaryCardPropsType) => {
   const symbol = useStoreState((state) => state.settings.symbol);
   return (
-    <div className="bg-CARD-BG border-BORDER flex h-40 grow flex-col justify-evenly rounded-xl border p-2">
+    <div className="bg-CARD-BG border-BORDER flex h-40 grow flex-col justify-evenly rounded-[20px] border p-3">
       <div className="flex flex-row items-center justify-between">
         <p className="text-[0.7rem]">{text}</p>
         {icon}

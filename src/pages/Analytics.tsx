@@ -1,11 +1,11 @@
 import useActiveComponent from "../hooks/useActiveOutlet";
 import SummaryCardWrapper from "../components/SummaryCardWrapper";
 import BarChart from "../components/BarChart";
-import ExpenseSummary from "../components/ExpenseSummary"
+import ExpenseSummary from "../components/ExpenseSummary";
 const Analytics = () => {
   useActiveComponent("Analytics");
   return (
-    <main className="bg-BODY-BG  grow px-4 flex flex-col gap-4 pb-12 pt-4">
+    <main className="bg-BODY-BG flex min-h-[calc(100vh-80px)] grow flex-col gap-4 px-4 pt-4 pb-12">
       <SummaryCardWrapper />
       <BarChart />
       <ExpenseSummary />
