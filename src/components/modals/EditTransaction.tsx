@@ -158,6 +158,11 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
                 />
               )}
             />
+            {errors?.type && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.type.message}
+              </p>
+            )}
           </div>
 
           <div className="input-label w-1/2">
@@ -176,6 +181,11 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
                 />
               )}
             />
+            {errors?.amount && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.amount.message}
+              </p>
+            )}
           </div>
         </div>
 
@@ -184,10 +194,14 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
           <input
             type="text"
             id="desc"
-            required
             {...register("description")}
             disabled={isSubmitting}
           />
+          {errors?.description && (
+            <p className="text-[0.8rem] text-red-500">
+              {errors.description.message}
+            </p>
+          )}
         </div>
 
         <div className="flex gap-3">
@@ -208,6 +222,11 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
                 />
               )}
             />
+            {errors?.category && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.category.message}
+              </p>
+            )}
           </div>
 
           <div className="input-label w-1/2">
@@ -218,6 +237,11 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
               {...register("date")}
               disabled={isSubmitting}
             />
+            {errors?.date && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.date.message}
+              </p>
+            )}
           </div>
         </div>
 
@@ -250,7 +274,7 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
           >
             {isSubmitting ? (
               <>
-                <LuRefreshCcw className="animate-spin" /> Saving...{" "}
+                <LuRefreshCcw className="animate-spin" /> Saving...
               </>
             ) : (
               <>

@@ -99,6 +99,11 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
               />
             )}
           />
+          {errors?.category && (
+            <p className="text-[0.8rem] text-red-500">
+              {errors.category.message}
+            </p>
+          )}
         </div>
         <div className="input-label">
           <label htmlFor="limit">Monthly Limit {`(${symbol})`}</label>
@@ -114,6 +119,9 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
               />
             )}
           />
+          {errors?.limit && (
+            <p className="text-[0.8rem] text-red-500">{errors.limit.message}</p>
+          )}
         </div>
 
         {exists && (

@@ -102,6 +102,11 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
               />
             )}
           />
+          {errors?.category && (
+            <p className="text-[0.8rem] text-red-500">
+              {errors.category.message}
+            </p>
+          )}
         </div>
 
         <div className="input-label">
@@ -119,6 +124,9 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
               />
             )}
           />
+          {errors?.limit && (
+            <p className="text-[0.8rem] text-red-500">{errors.limit.message}</p>
+          )}
         </div>
         {exists && (
           <p className="text-[0.7rem] font-bold text-red-500">

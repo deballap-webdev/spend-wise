@@ -145,6 +145,11 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
                 />
               )}
             />
+            {errors?.type && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.type.message}
+              </p>
+            )}
           </div>
           <div className="input-label w-1/2">
             <label htmlFor="amount">{`Amount (${symbol})`}</label>
@@ -158,11 +163,15 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
                   value={field.value}
                   inputMode="decimal"
                   onChange={(e) => field.onChange(handleAmount(e))}
-                  required
                   disabled={isSubmitting}
                 />
               )}
             />
+            {errors?.amount && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.amount.message}
+              </p>
+            )}
           </div>
         </div>
         <div className="input-label">
@@ -172,9 +181,13 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
             id="desc"
             placeholder="What was this transaction for?"
             {...register("description")}
-            required
             disabled={isSubmitting}
           />
+          {errors?.description && (
+            <p className="text-[0.8rem] text-red-500">
+              {errors.description.message}
+            </p>
+          )}
         </div>
         <div className="flex gap-3">
           <div className="input-label w-1/2">
@@ -194,6 +207,11 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
                 />
               )}
             />
+            {errors?.category && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.category.message}
+              </p>
+            )}
           </div>
           <div className="input-label w-1/2">
             <label htmlFor="date">Date</label>
@@ -201,9 +219,13 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
               type="date"
               id="date"
               {...register("date")}
-              required
               disabled={isSubmitting}
             />
+            {errors?.date && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.date.message}
+              </p>
+            )}
           </div>
         </div>
         <div className="input-label w-full">

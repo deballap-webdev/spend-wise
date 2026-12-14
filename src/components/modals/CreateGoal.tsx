@@ -69,9 +69,12 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
             type="text"
             id="goalName"
             placeholder="e.g Emergency Fund"
-            className="SSborder-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
+            className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
             {...register("name")}
           />
+          {errors?.name && (
+            <p className="text-[0.8rem] text-red-500">{errors.name.message}</p>
+          )}
         </div>
         <div className="flex gap-3">
           <div className="flex w-1/2 flex-col gap-1">
@@ -88,12 +91,17 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
                   name="targetAmount"
                   placeholder="0.00"
                   className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
-                  required
+
                   value={field.value ?? ""}
                   onChange={(e) => field.onChange(handleAmount(e))}
                 />
               )}
             />
+            {errors?.targetAmount && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.targetAmount.message}
+              </p>
+            )}
           </div>
           <div className="flex w-1/2 flex-col gap-1">
             <label htmlFor="savedAmount" className="text-[0.8rem] font-medium">
@@ -108,12 +116,17 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
                   id="savedAmount"
                   placeholder="0"
                   className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
-                  required
+
                   value={field.value ?? ""}
                   onChange={(e) => field.onChange(handleAmount(e))}
                 />
               )}
             />
+            {errors?.savedAmount && (
+              <p className="text-[0.8rem] text-red-500">
+                {errors.savedAmount.message}
+              </p>
+            )}
           </div>
         </div>
         <div className="flex flex-col gap-1">
@@ -126,6 +139,11 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
             className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
             {...register("targetDate")}
           />
+          {errors?.targetDate && (
+            <p className="text-[0.8rem] text-red-500">
+              {errors.targetDate.message}
+            </p>
+          )}
         </div>
         <div className="flex justify-end gap-2">
           <button

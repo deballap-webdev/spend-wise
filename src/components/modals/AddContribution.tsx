@@ -1,5 +1,4 @@
 import { useStoreActions, useStoreState } from "../../store";
-import { useState } from "react";
 import handleAmount from "../../utils/handleAmount";
 import convCurrency from "../../utils/convCurrency";
 import useEscapeModal from "../../hooks/useEscapeModal";
@@ -28,11 +27,6 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
   });
 
   const onSubmit: SubmitHandler<ContributionOutput> = (data) => {
-    if (data.amount <= 0) {
-      setInvalid(true);
-      return;
-    }
-
     const updatedGoal = {
       ...goal,
       savedAmount:
@@ -42,12 +36,10 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
 
     editGoal(updatedGoal);
     setIsAddContOpen(false);
-    setInvalid(false);
   };
 
   const symbol = useStoreState((state) => state.settings.symbol);
   const editGoal = useStoreActions((actions) => actions.targets.editGoal);
-  const [invalid, setInvalid] = useState(false);
   const cache = useStoreState((state) => state.ratesCache.cache);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
   const currency = useStoreState((state) => state.settings.currency);
@@ -94,16 +86,15 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
                 placeholder="0.00"
                 id="contributeAmount"
                 min="0.01"
-                required
+
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(handleAmount(e))}
               />
             )}
           />
-
-          {invalid && (
-            <p className="text-[0.7rem] text-red-500">
-              Please enter a value greater than 0
+          {errors?.amount && (
+            <p className="text-[0.8rem] text-red-500">
+              {errors.amount.message}
             </p>
           )}
         </div>
