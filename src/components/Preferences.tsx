@@ -49,23 +49,20 @@ const Preferences = () => {
             A bright clean view of your finances
           </p>
         </div>
-        <label
-          htmlFor="toggleColorTheme"
-          className="relative inline-block h-8.5 w-15"
+        <button
+          className="relative inline-block h-8.5 w-15 cursor-pointer outline-none"
+          role="switch"
+          aria-checked={isDark}
+          aria-label="Toggle dark mode"
+          onClick={() => setIsDark(!isDark)}
         >
-          <input
-            type="checkbox"
-            value=""
-            className="peer sr-only"
-            checked={isDark}
-            id="toggleColorTheme"
-          />
-          <div className="absolute inset-0 h-8.5 w-15 rounded-[34px] bg-gray-300 transition-colors duration-400 peer-checked:bg-[#2196f3]"></div>
-          <button
-            className="absolute bottom-1 left-1 h-6.5 w-6.5 cursor-pointer rounded-full bg-white transition-transform duration-400 peer-checked:translate-x-6.5"
-            onClick={() => setIsDark(!isDark)}
-          ></button>
-        </label>
+          <span
+            className={`absolute inset-0 h-8.5 w-15 rounded-[34px] transition-colors duration-400 ${isDark ? "bg-[#2196f3]" : "bg-gray-300"}`}
+          ></span>
+          <span
+            className={`absolute bottom-1 left-1 h-6.5 w-6.5 rounded-full bg-white transition-transform duration-400 ${isDark ? "translate-x-6.5" : ""}`}
+          ></span>
+        </button>
       </div>
       <div className="border-b-BORDER flex flex-col gap-2 border-b p-3 sm:flex-row sm:items-center sm:justify-between">
         <div>

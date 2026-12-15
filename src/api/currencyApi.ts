@@ -1,7 +1,7 @@
 import axios, { AxiosError } from "axios";
 import store from "../store";
 import { parseISO } from "date-fns";
-import type { CacheItemType, CacheType, CurrencyType } from "../types";
+import type { CacheItemType, CurrencyType } from "../types";
 
 const currencyApi = async (
   date: string,

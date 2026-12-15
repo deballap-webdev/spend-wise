@@ -1,6 +1,10 @@
 const Footer = () => {
-  const yr = new Date().getFullYear()
-  return <div className="fixed bottom-0 z-20 w-full border-t border-t-BORDER p-2 text-LIGHT-TEXT text-[0.8rem]  bg-white ">© {yr} spendWise</div>;
+  const yr = new Date().getFullYear();
+  return (
+    <footer className="border-t-BORDER text-LIGHT-TEXT bg-INPUT-BG fixed bottom-0 z-20 w-full border-t p-2 text-[0.8rem]">
+      © {yr} spendWise
+    </footer>
+  );
 };
 
 export default Footer;

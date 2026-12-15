@@ -7,7 +7,20 @@ import Goals from "./pages/Goals";
 import Settings from "./pages/Settings";
 import Budgets from "./pages/Budgets";
 import Missing from "./components/Missing";
+import { useEffect } from "react";
+import { useStoreState } from "./store";
+
 const App = () => {
+  const isDark = useStoreState((state) => state.settings.isDark);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [isDark]);
+
   return (
     <div className="min-h-screen w-full">
       <Routes>

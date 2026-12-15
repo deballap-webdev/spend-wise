@@ -72,7 +72,7 @@ const Nav = () => {
         </div>
       </nav>
       <button
-        className={`border-BORDER cursor-button absolute top-18 ${!isNavOpen ? "-right-4" : isCollapsed && isNavOpen ? "left-34" : "left-64"} z-100 flex h-6 w-6 items-center justify-center rounded-[50%] border bg-white ${isCollapsed ? "rotate-180" : "rotate-0"}`}
+        className={`border-BORDER cursor-button absolute top-18 ${!isNavOpen ? "-right-4" : isCollapsed && isNavOpen ? "left-34" : "left-64"} bg-INPUT-BG z-100 flex h-6 w-6 items-center justify-center rounded-[50%] border ${isCollapsed ? "rotate-180" : "rotate-0"}`}
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
         <LuArrowLeft title={isCollapsed ? "open nav-menu" : "close nav-menu"} />
