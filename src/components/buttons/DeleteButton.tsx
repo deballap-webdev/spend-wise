@@ -9,7 +9,7 @@ const DeleteButton = ({ setIsDeleteOpen, itemName }: DeleteButtonPropsType) => {
     <button
       title={`delete ${itemName}`}
       onClick={() => setIsDeleteOpen(true)}
-      className="hover:bg-LIGHT-RED grid cursor-pointer place-content-center rounded-md p-2 text-red-500"
+      className="hover:bg-LIGHT-RED text-DANGER grid cursor-pointer place-content-center rounded-md p-2"
     >
       <LuTrash2 />
     </button>
