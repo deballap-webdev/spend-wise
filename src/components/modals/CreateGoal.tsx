@@ -72,7 +72,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
             type="text"
             id="goalName"
             placeholder="e.g Emergency Fund"
-            className="border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem]"
+            className="border-BORDER bg-INPUT-BG rounded-md border px-2 py-2 text-[0.8rem]"
             {...register("name")}
           />
           {errors?.name && (

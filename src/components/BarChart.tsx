@@ -151,7 +151,7 @@ const BarChart = () => {
     },
   ];
   return (
-    <div className="border-BORDER h-full min-w-60 grow-2 rounded-[20px] border bg-white p-4">
+    <div className="border-BORDER bg-CARD-BG h-full min-w-60 grow-2 rounded-[20px] border p-4">
       <Bar data={data} options={options} plugins={customPlugins}></Bar>
     </div>
   );

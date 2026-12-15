@@ -42,7 +42,7 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
         </div>
         <div className="flex items-center gap-2">
           {percent > 100 && (
-            <div className="bg-LIGHT-RED flex items-center gap-1 rounded-sm px-2 py-1 text-[0.7rem] font-bold text-red-600">
+            <div className="bg-LIGHT-RED text-DANGER flex items-center gap-1 rounded-sm px-2 py-1 text-[0.7rem] font-bold">
               <LuTriangleAlert /> Budget Exceeded
             </div>
           )}
@@ -63,19 +63,15 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
       </p>
       <div className="bg-RANGE-BG mt-3 h-2 rounded-md">
         <div
-          className="bg-GREEN h-2 rounded-md"
+          className={`bg-GREEN h-2 rounded-md ${percent < 100 ? `bg-DANGER` : ""}`}
           style={{
             width: percent < 100 ? `${percent}%` : "100%",
-            backgroundColor: percent > 100 ? "red" : "",
           }}
         ></div>
       </div>
       <div className="flex flex-row-reverse justify-between">
         <p
-          className="text-[0.8rem] font-medium"
-          style={{
-            color: percent < 100 ? "green" : percent === 100 ? "orange" : "red",
-          }}
+          className={`text-[0.8rem] font-medium ${percent < 100 ? "text-GREEN2" : percent === 100 ? "text-WARNING" : "text-DANGER"}`}
         >
           {percent}%
         </p>

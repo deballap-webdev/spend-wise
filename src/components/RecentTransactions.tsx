@@ -10,7 +10,7 @@ const RecentTransactions = () => {
       <div className="flex flex-row justify-between p-4">
         <h3 className="font-bold">Recent Transactions</h3>
         <Link
-          className="text-green-500 hover:underline hover:decoration-1"
+          className="text-GREEN hover:underline hover:decoration-1"
           to="transactions"
         >
           {"View all ›"}

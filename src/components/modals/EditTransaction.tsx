@@ -253,7 +253,7 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
           <p className="text-LIGHT-TEXT text-[0.8rem]">Optional</p>
           <textarea
             id="note"
-            className="rounded-md bg-white px-2 py-1 text-[0.8rem]"
+            className="bg-INPUT-BG rounded-md px-2 py-1 text-[0.8rem]"
             placeholder="Anything else to remember?"
             rows={3}
             {...register("note")}

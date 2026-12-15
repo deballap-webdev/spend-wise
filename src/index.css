@@ -79,17 +79,17 @@
 }
 
 button:disabled {
-  @apply text-BACKDROP bg-gray-400 hover:cursor-not-allowed;
+  @apply bg-RANGE-BG text-inherit hover:cursor-not-allowed;
 }
 
 .backDrop {
-  @apply fixed top-0 left-0 z-30 flex h-full w-screen items-center justify-center overflow-y-auto bg-[rgba(60,68,80,0.6)] backdrop-blur-sm;
+  @apply bg-BACKDROP fixed top-0 left-0 z-30 flex h-full w-screen items-center justify-center overflow-y-auto backdrop-blur-sm;
 }
 
 .input-label {
   @apply flex flex-col gap-1;
   input {
-    @apply border-BORDER rounded-md border bg-white px-2 py-2 text-[0.8rem];
+    @apply border-BORDER bg-INPUT-BG rounded-md border px-2 py-2 text-[0.8rem];
   }
   label {
     @apply text-[0.8rem] font-medium;

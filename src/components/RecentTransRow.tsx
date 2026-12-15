@@ -38,7 +38,7 @@ const RecentTransRow = ({ trans }: PropsType) => {
       </div>
       <div className="flex flex-col items-end justify-center">
         {trans.type === "income" ? (
-          <p className="text-[0.7rem] font-bold text-green-700">{`+${symbol}${formattedAmount}`}</p>
+          <p className="text-NAV-ACTIVE text-[0.7rem] font-bold">{`+${symbol}${formattedAmount}`}</p>
         ) : (
           <p className="text-[0.7rem] font-bold text-red-700">{`-${symbol}${formattedAmount}`}</p>
         )}

@@ -5,6 +5,7 @@ import ProgressBar from "./ProgressBar";
 type colorLookUpType = Record<CategoryType, string>;
 
 const ExpenseSummary = () => {
+  const isDark = useStoreState((state) => state.settings.isDark);
   const getTotalAmountInCycle = useStoreState(
     (state) => state.getTotalAmountInCycle,
   );
@@ -15,21 +16,24 @@ const ExpenseSummary = () => {
     entertainment: "#a975ce",
     transport: "#3496de",
     bills: "#dfa635",
-    health: "grey",
-    shopping: "magenta",
+    health: isDark ? "#94a3b8" : "#64748b",
+    shopping: isDark ? "#e879f9" : "#d946ef",
   };
 
   return (
     <div className="bg-CARD-BG border-BORDER rounded-[15px] border p-4">
       <h3 className="mr-8">Expenses by Category</h3>
       <div className="flex flex-col gap-3 py-4">
-        {categoryArray.map((cat) => (
-          <ProgressBar
-            key={cat.value}
-            category={cat.label}
-            color={colorLookUp[cat.value] || ""}
-          />
-        ))}
+        {categoryArray.map((cat) => {
+          if (cat.value !== "income")
+            return (
+              <ProgressBar
+                key={cat.value}
+                category={cat.label}
+                color={colorLookUp[cat.value] || ""}
+              />
+            );
+        })}
       </div>
       <div className="border-BORDER flex items-center justify-between border-t pt-4">
         <p className="text-LIGHT-TEXT text-[0.8rem]">Total category spend</p>

@@ -237,7 +237,7 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
           <textarea
             id="notes"
             placeholder="Anything else to remember?"
-            className="bg-CARD-BG border-BORDER w-full rounded-md border px-3 py-2"
+            className="bg-INPUT-BG border-BORDER w-full rounded-md border px-3 py-2"
             rows={4}
             {...register("note")}
             disabled={isSubmitting}
