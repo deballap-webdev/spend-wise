@@ -9,6 +9,7 @@ import convCurrency from "../utils/convCurrency";
 import EditButton from "./buttons/EditButton";
 import DeleteButton from "./buttons/DeleteButton";
 import type { Transaction } from "../types";
+import getCurrencyRate from "../utils/getCurrencyRate";
 
 type PropsType = {
   transaction: Transaction;
@@ -24,11 +25,12 @@ const TransactionItem = ({ transaction }: PropsType) => {
   const currency = useStoreState((state) => state.settings.currency);
   const ratesCache = useStoreState((state) => state.ratesCache.cache);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
-  const targetCurrencyRate = ratesCache[transaction.date][currency]
-    ? ratesCache[transaction.date][currency]
-    : latestDate
-      ? ratesCache[latestDate][currency]
-      : 1;
+  const targetCurrencyRate = getCurrencyRate(
+    ratesCache,
+    currency,
+    transaction.date,
+    latestDate,
+  );
   const convAmount = convCurrency(
     transaction.amount,
     currency,

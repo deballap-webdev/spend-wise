@@ -10,6 +10,8 @@ import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { BudgetSchema } from "../../schemas/formSchema";
 import handleAmount from "../../utils/handleAmount";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import currencyApi from "../../api/currencyApi";
+import { action } from "easy-peasy";
 
 type BudgetInputType = z.input<typeof BudgetSchema>;
 type BudgetOutputType = z.output<typeof BudgetSchema>;
@@ -49,7 +51,14 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
   const currency = useStoreState((state) => state.settings.currency);
   const symbol = useStoreState((state) => state.settings.symbol);
 
-  const onSubmit: SubmitHandler<BudgetOutputType> = (data) => {
+  const latestDate = useStoreState((state) => state.ratesCache.latestDate);
+  const [fetchError, setFetchError] = useState<null | string>(null);
+
+  const setRatesCache = useStoreActions(
+    (actions) => actions.ratesCache.setRateCache,
+  );
+
+  const onSubmit: SubmitHandler<BudgetOutputType> = async (data) => {
     const existingBudget = budgets.find(
       (budget) => budget.category === data.category,
     );
@@ -57,12 +66,28 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
       setExists(true);
       return;
     }
+
+    if (!latestDate) {
+      const todayStr = new Date().toISOString().split("T")[0];
+      const rates = await currencyApi(todayStr, "ngn,eur");
+
+      if ("err" in rates) {
+        setFetchError(rates.message || "unable to fetch exchange rates");
+        return;
+      }
+
+      if (Object.keys(rates).length) {
+        setRatesCache({ [todayStr]: rates });
+      }
+    }
+
     const newBudget = {
       ...data,
       id: Date.now(),
       currency,
     };
     setExists(false);
+    setFetchError(null);
     addBudget(newBudget);
     setIsAddBudgetOpen(false);
   };
@@ -88,6 +113,11 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
         <p className="text-LIGHT-TEXT -mt-2 text-[0.8rem]">
           Set a monthly limit for a spending category
         </p>
+        {fetchError && (
+          <p className="text-DANGER text-[0.8rem] font-semibold">
+            {fetchError}
+          </p>
+        )}
         <div className="input-label">
           <label htmlFor="budgetCategory">Category</label>
           <Controller

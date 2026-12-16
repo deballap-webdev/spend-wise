@@ -12,6 +12,7 @@ import { BudgetSchema } from "../../schemas/formSchema";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import getCurrencyRate from "../../utils/getCurrencyRate";
 
 type BudgetInput = z.input<typeof BudgetSchema>;
 type BudgetOutput = z.output<typeof BudgetSchema>;
@@ -43,8 +44,13 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
   const cache = useStoreState((state) => state.ratesCache.cache);
   const currency = useStoreState((state) => state.settings.currency);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
-  const targetRate = latestDate ? cache[latestDate][budget.currency] : 1;
-  const rateToUSD = latestDate ? cache[latestDate][currency] : 1;
+  const rateToUSD = getCurrencyRate(
+    cache,
+    budget.currency,
+    undefined,
+    latestDate,
+  );
+  const targetRate = getCurrencyRate(cache, currency, undefined, latestDate);
   const editBudget = useStoreActions(
     (actions) => actions.allocations.editBudget,
   );

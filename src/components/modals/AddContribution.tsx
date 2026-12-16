@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { ContributionSchema } from "../../schemas/formSchema";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import getCurrencyRate from "../../utils/getCurrencyRate";
 
 type PropsType = {
   goal: Goal;
@@ -45,8 +46,13 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
   const cache = useStoreState((state) => state.ratesCache.cache);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
   const currency = useStoreState((state) => state.settings.currency);
-  const rateToUSD = latestDate ? cache[latestDate][goal.currency] : 1;
-  const targetRate = latestDate ? cache[latestDate][currency] : 1;
+  const rateToUSD = getCurrencyRate(
+    cache,
+    goal.currency,
+    undefined,
+    latestDate,
+  );
+  const targetRate = getCurrencyRate(cache, currency, undefined, latestDate);
 
   const convSavedAmount = convCurrency(
     goal.savedAmount,

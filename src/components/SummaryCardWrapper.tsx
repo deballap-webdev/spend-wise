@@ -7,6 +7,7 @@ const SummaryCardWrapper = () => {
   const getTotalAmountInCycle = useStoreState(
     (state) => state.getTotalAmountInCycle,
   );
+  const isDark = useStoreState((state) => state.settings.isDark);
   const totalExpenses = getTotalAmountInCycle("expense");
   const totalIncome = getTotalAmountInCycle("income");
   const changeInBal = useStoreState((state) => state.changeInBal);
@@ -19,7 +20,7 @@ const SummaryCardWrapper = () => {
         amount={`${symbol}${(totalIncome - totalExpenses).toLocaleString()}`}
         change={changeInBal}
         icon={<LuWallet className="icon" />}
-        color="black"
+        color={isDark ? "#f1f5f9" : "#0f172a"}
       />
       <SummaryCard
         text="Total Income"

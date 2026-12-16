@@ -13,6 +13,7 @@ import { TransactionSchema } from "../../schemas/formSchema";
 import type z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import getCurrencyRate from "../../utils/getCurrencyRate";
 
 type PropsType = {
   transaction: Transaction;
@@ -27,11 +28,12 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
   const currency = useStoreState((state) => state.settings.currency);
   const ratesCache = useStoreState((state) => state.ratesCache.cache);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
-  const targetCurrencyRate = ratesCache[transaction.date]
-    ? ratesCache[transaction.date][currency]
-    : latestDate
-      ? ratesCache[latestDate][currency]
-      : 1;
+  const targetCurrencyRate = getCurrencyRate(
+    ratesCache,
+    currency,
+    transaction.date,
+    latestDate,
+  );
 
   const typeArray = useStoreState((state) => state.typeArray);
   const editTransaction = useStoreActions(

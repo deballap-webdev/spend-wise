@@ -28,9 +28,8 @@ const SummaryCard = ({
       </p>
       {Number(change) && Number.isFinite(change) ? (
         <p className={`text-[0.7rem]`}>
-          {" "}
           <span
-            className={`${change < 0 ? "text-red-600" : "text-GREEN"} font-bold`}
+            className={`${change < 0 ? "text-DANGER" : "text-GREEN"} font-bold`}
           >
             {change > 0 ? "+" : "-"}
             {symbol}

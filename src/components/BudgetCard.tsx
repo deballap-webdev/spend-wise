@@ -9,6 +9,7 @@ import convCurrency from "../utils/convCurrency";
 import EditButton from "./buttons/EditButton";
 import DeleteButton from "./buttons/DeleteButton";
 import type { Budget } from "../types";
+import getCurrencyRate from "../utils/getCurrencyRate";
 
 type BudgetCardPropsType = {
   budget: Budget;
@@ -29,8 +30,13 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
   );
   const cache = useStoreState((state) => state.ratesCache.cache);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
-  const rateToUSD = latestDate ? cache[latestDate][budget.currency] : 1;
-  const targetRate = latestDate ? cache[latestDate][currency] : 1;
+  const rateToUSD = getCurrencyRate(
+    cache,
+    budget.currency,
+    undefined,
+    latestDate,
+  );
+  const targetRate = getCurrencyRate(cache, currency, undefined, latestDate);
   const convLimit = convCurrency(budget.limit, currency, rateToUSD, targetRate);
   const percent = parseFloat(((amount / convLimit) * 100).toFixed(2));
   return (

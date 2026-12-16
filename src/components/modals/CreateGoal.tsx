@@ -8,6 +8,8 @@ import type z from "zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import { useState } from "react";
+import currencyApi from "../../api/currencyApi";
 
 type GoalInput = z.input<typeof GoalSchema>;
 type GoalOutput = z.output<typeof GoalSchema>;
@@ -31,14 +33,37 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
   const currency = useStoreState((state) => state.settings.currency);
   const symbol = useStoreState((state) => state.settings.symbol);
 
-  const onSubmit: SubmitHandler<GoalOutput> = (data) => {
+  const latestDate = useStoreState((state) => state.ratesCache.latestDate);
+  const [fetchError, setFetchError] = useState<null | string>(null);
+
+  const setRatesCache = useStoreActions(
+    (actions) => actions.ratesCache.setRateCache,
+  );
+
+  const onSubmit: SubmitHandler<GoalOutput> = async (data) => {
     const newGoal = {
       ...data,
       id: Date.now(),
       currency,
     };
+
+    if (!latestDate) {
+      const todayStr = new Date().toISOString().split("T")[0];
+      const rates = await currencyApi(todayStr, "ngn,eur");
+
+      if ("err" in rates) {
+        setFetchError(rates.message || "unable to fetch exchange rates");
+        return;
+      }
+
+      if (Object.keys(rates).length) {
+        setRatesCache({ [todayStr]: rates });
+      }
+    }
+
     addGoal(newGoal);
     setIsCreateGoalOpen(false);
+    setFetchError(null);
   };
 
   useEscapeModal(true, setIsCreateGoalOpen);
@@ -64,6 +89,11 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
         <p className="text-LIGHT-TEXT -mt-2 text-[0.8rem]">
           Give your next milestone a name
         </p>
+        {fetchError && (
+          <p className="text-DANGER text-[0.8rem] font-semibold">
+            {fetchError}
+          </p>
+        )}
         <div className="flex flex-col gap-1">
           <label htmlFor="goalName" className="text-[0.8rem] font-medium">
             Goal Name

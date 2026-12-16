@@ -83,11 +83,7 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
     let rates = response;
 
     if ("err" in rates) {
-      if (rates.message) {
-        setFetchError(rates.message);
-      } else {
-        setFetchError("Something went wrong");
-      }
+      setFetchError(rates.message || "Unable to fetch rates");
       return;
     }
 

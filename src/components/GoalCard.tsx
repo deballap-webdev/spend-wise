@@ -9,6 +9,7 @@ import convCurrency from "../utils/convCurrency";
 import DeleteButton from "./buttons/DeleteButton";
 import EditButton from "./buttons/EditButton";
 import type { Goal } from "../types";
+import getCurrencyRate from "../utils/getCurrencyRate";
 
 type PropType = {
   goal: Goal;
@@ -25,8 +26,13 @@ const GoalCard = ({ goal }: PropType) => {
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
   const cache = useStoreState((state) => state.ratesCache.cache);
   const currency = useStoreState((state) => state.settings.currency);
-  const rateToUSD = latestDate ? cache[latestDate][goal.currency] : 1;
-  const targetRate = latestDate ? cache[latestDate][currency] : 1;
+  const rateToUSD = getCurrencyRate(
+    cache,
+    goal.currency,
+    undefined,
+    latestDate,
+  );
+  const targetRate = getCurrencyRate(cache, currency, undefined, latestDate);
   const convTargetAmount = convCurrency(
     goal.targetAmount,
     currency,

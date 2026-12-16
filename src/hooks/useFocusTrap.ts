@@ -6,8 +6,8 @@ const useFocusTrap = (isOpen: boolean) => {
   useEffect(() => {
     if (!isOpen) return;
     const modalElement = modalRef.current;
-    if (!modalElement) return;
-
+    if (!modalElement) return
+    
     const focusableElements = modalElement.querySelectorAll(
       'input, [href], textarea, button, select, [tabindex]:not([tabindex="-1"])',
     );

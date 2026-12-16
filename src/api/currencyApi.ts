@@ -41,13 +41,13 @@ const currencyApi = async (
       };
     } else if (err instanceof Error) {
       return {
-        message: err.message as string,
+        message: err.message,
         err: true,
       };
     } else {
       return {
         err: true,
-        message: "Something went wrong",
+        message: "Unable to fetch rates",
       };
     }
   }
