@@ -11,7 +11,6 @@ import { BudgetSchema } from "../../schemas/formSchema";
 import handleAmount from "../../utils/handleAmount";
 import useFocusTrap from "../../hooks/useFocusTrap";
 import currencyApi from "../../api/currencyApi";
-import { action } from "easy-peasy";
 
 type BudgetInputType = z.input<typeof BudgetSchema>;
 type BudgetOutputType = z.output<typeof BudgetSchema>;
@@ -103,7 +102,7 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
       ref={modalRef}
     >
       <form
-        className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-3"
+        className="bg-BODY-BG my-auto flex h-fit w-50 min-w-max flex-col gap-3 rounded-md p-3"
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">

@@ -29,7 +29,7 @@ const Delete = <T,>({
       }}
       ref={modalRef}
     >
-      <div className="bg-BODY-BG flex flex-col gap-3 rounded-md p-3">
+      <div className="bg-BODY-BG my-auto flex flex-col gap-3 rounded-md p-3">
         <div className="flex justify-between">
           <h3 className="font-bold">Delete {headText}?</h3>
           <Xbutton closeFunc={() => setIsDeleteOpen(false)} />

@@ -10,6 +10,7 @@ import { GoalSchema } from "../../schemas/formSchema";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useFocusTrap from "../../hooks/useFocusTrap";
+import getCurrencyRate from "../../utils/getCurrencyRate";
 
 type PropsType = {
   setIsEditGoalOpen: (b: boolean) => void;
@@ -26,8 +27,13 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
   const currency = useStoreState((state) => state.settings.currency);
   const latestDate = useStoreState((state) => state.ratesCache.latestDate);
   const cache = useStoreState((state) => state.ratesCache.cache);
-  const rateToUSD = latestDate ? cache[latestDate][goal.currency] : 1;
-  const targetRate = latestDate ? cache[latestDate][currency] : 1;
+  const rateToUSD = getCurrencyRate(
+    cache,
+    goal.currency,
+    undefined,
+    latestDate,
+  );
+  const targetRate = getCurrencyRate(cache, currency, undefined, latestDate);
   const editGoal = useStoreActions((actions) => actions.targets.editGoal);
   const symbol = useStoreState((state) => state.settings.symbol);
 
@@ -77,7 +83,7 @@ const EditGoal = ({ setIsEditGoalOpen, goal }: PropsType) => {
       ref={modalRef}
     >
       <form
-        className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-2"
+        className="bg-BODY-BG my-auto flex w-50 min-w-max flex-col gap-3 rounded-md p-2"
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">

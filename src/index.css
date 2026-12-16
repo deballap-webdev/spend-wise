@@ -83,7 +83,7 @@ button:disabled {
 }
 
 .backDrop {
-  @apply bg-BACKDROP fixed top-0 left-0 z-30 flex h-full w-screen items-center justify-center overflow-y-auto backdrop-blur-sm;
+  @apply bg-BACKDROP fixed top-0 left-0 z-30 flex h-full w-screen justify-center overflow-y-auto backdrop-blur-sm;
 }
 
 .input-label {

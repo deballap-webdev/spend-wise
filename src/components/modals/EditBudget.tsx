@@ -86,7 +86,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
       ref={modalRef}
     >
       <form
-        className="bg-BODY-BG flex w-50 min-w-max flex-col gap-3 rounded-md p-3"
+        className="bg-BODY-BG my-auto flex w-50 min-w-max flex-col gap-3 rounded-md p-3"
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">

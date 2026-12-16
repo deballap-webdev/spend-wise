@@ -23,7 +23,7 @@ const ClearAll = ({ setIsClearAllOpen }: ClearAllPropsType) => {
   };
   return (
     <div className="backDrop" ref={modalRef}>
-      <div className="bg-BODY-BG flex w-100 flex-col gap-2 rounded-md p-3">
+      <div className="bg-BODY-BG my-auto flex w-100 flex-col gap-2 rounded-md p-3">
         <div className="flex justify-between">
           <p className="font-bold">Clear all finance data?</p>
           <Xbutton closeFunc={() => setIsClearAllOpen(false)} />

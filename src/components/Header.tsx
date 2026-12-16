@@ -8,7 +8,7 @@ const Header = () => {
   return (
     <header className="border-b-BORDER bg-CARD-BG sticky top-0 z-10 flex w-full flex-row items-center gap-6 border-b p-4 text-[clamp(1vh_0.7rem_1.5vh)]">
       <button
-        className="hover:bg-LIGHT-GREEN grid h-10 w-10 cursor-pointer place-content-center rounded-md text-2xl sm:hidden"
+        className="hover:bg-LIGHT-GREEN grid h-10 w-10 cursor-pointer place-content-center rounded-md text-2xl md:hidden"
         onClick={() => setIsNavOpen(true)}
         style={{ display: isNavOpen ? "none" : "" }}
       >

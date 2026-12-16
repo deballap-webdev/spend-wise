@@ -115,7 +115,7 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
       ref={modalRef}
     >
       <form
-        className="bg-BODY-BG fixed top-5 mx-auto flex min-w-75 flex-col gap-3 rounded-md px-4 py-2 md:w-100"
+        className="bg-BODY-BG top-5 my-auto flex min-w-75 flex-col gap-3 rounded-md px-4 py-2 md:w-100"
         onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex justify-between">

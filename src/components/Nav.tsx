@@ -24,14 +24,14 @@ const Nav = () => {
   useEscapeModal(isNavOpen, setIsNavOpen);
   return (
     <div
-      className={`fixed top-0 left-0 z-30 h-screen w-screen bg-[rgba(60,68,80,0.6)] backdrop-blur-sm sm:sticky sm:w-fit sm:bg-none sm:backdrop-blur-none ${isNavOpen ? "flex" : "hidden sm:flex"}`}
+      className={`fixed top-0 left-0 z-30 h-screen w-screen bg-[rgba(60,68,80,0.6)] backdrop-blur-sm md:sticky md:w-fit md:bg-none md:backdrop-blur-none ${isNavOpen ? "flex" : "hidden md:flex"}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsNavOpen(false);
       }}
       ref={modalRef}
     >
       <nav
-        className={`bg-NAV-BG absolute z-50 min-h-screen w-fit scrollbar-none flex-col justify-between overflow-y-auto px-3 py-4 sm:relative ${isNavOpen ? "flex" : "hidden sm:flex"}`}
+        className={`bg-NAV-BG over absolute z-50 h-full min-h-screen w-fit scrollbar-none flex-col justify-between overflow-y-auto px-3 py-4 md:relative ${isNavOpen ? "flex" : "hidden md:flex"}`}
       >
         <div className="flex flex-col items-center justify-start gap-1">
           <div className="mb-2 flex h-20 items-center gap-4 text-white">
@@ -42,7 +42,7 @@ const Nav = () => {
               )}
             </div>
             <button
-              className="grid h-12 w-12 cursor-pointer place-content-center rounded-md text-xl sm:hidden"
+              className="grid h-12 w-12 cursor-pointer place-content-center rounded-md text-xl md:hidden"
               onClick={() => setIsNavOpen(false)}
             >
               <LuX />

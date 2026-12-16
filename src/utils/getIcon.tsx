@@ -17,7 +17,7 @@ const getIcon = (category: CategoryType): ReactElement | "NA" => {
     entertainment: <LuFilm className="icon text-PURPLE" />,
     food: <LuBanana className="icon text-GREEN" />,
     transport: <LuCar className="icon text-BLUE" />,
-    bills: <LuZap className="icon text-black" />,
+    bills: <LuZap className="icon text-MAIN-TEXT" />,
     health: <LuHospital className="icon text-[gray]" />,
     shopping: <LuShoppingCart className="icon text-[magenta]" />,
     income: <LuBriefcase className="icon text-GREEN2" />,
