@@ -89,7 +89,7 @@ button:disabled {
 .input-label {
   @apply flex flex-col gap-1;
   input {
-    @apply border-BORDER bg-INPUT-BG rounded-md border px-2 py-2 text-[0.8rem];
+    @apply border-BORDER text-MAIN-TEXT bg-INPUT-BG rounded-md border px-2 py-2 text-[0.8rem];
   }
   label {
     @apply text-[0.8rem] font-medium;

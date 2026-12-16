@@ -25,6 +25,7 @@ const BarChart = () => {
   const expenseData = Object.values(monthlyTotals).map(
     (month) => month.expense,
   );
+  const isDark = useStoreState((state) => state.settings.isDark);
   const symbol = useStoreState((state) => state.settings.symbol);
   const data = {
     labels: [
@@ -53,7 +54,7 @@ const BarChart = () => {
       {
         label: "Expenses",
         data: expenseData,
-        backgroundColor: "#e2e7eb",
+        backgroundColor: isDark ? "#334155" : "#e2e7eb",
         borderRadius: 3,
         categoryPercentage: 0.8,
         barPercentage: 0.6,
@@ -111,7 +112,9 @@ const BarChart = () => {
           },
         },
         grid: {
-          color: "rgba(200, 200, 200, 0.4)",
+          color: isDark
+            ? "rgba(148, 163, 184, 0.15)"
+            : "rgba(200, 200, 200, 0.4)",
         },
         border: {
           dash: [5, 6],
@@ -135,15 +138,19 @@ const BarChart = () => {
           const meta = chart.getDatasetMeta(0);
           const dataPoint = meta.data[activeIndex];
           if (dataPoint) {
-            const columnWidth = chart.chartArea.right - chart.chartArea.left;
+            const columnWidth =
+              (chart.chartArea.right - chart.chartArea.left) /
+              (chart.data.labels?.length || 12);
             ctx.save();
-            ctx.fillStyle = "#eff2f5";
-            ctx.fillRect(
-              dataPoint.x - columnWidth / 2,
-              top,
-              columnWidth,
-              bottom - top,
-            );
+            ((ctx.fillStyle = isDark
+              ? "rgba(241, 245, 249, 0.06)"
+              : "rgba(15, 23, 42, 0.04)"),
+              ctx.fillRect(
+                dataPoint.x - columnWidth / 2,
+                top,
+                columnWidth,
+                bottom - top,
+              ));
             ctx.restore();
           }
         }

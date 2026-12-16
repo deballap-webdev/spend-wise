@@ -69,7 +69,7 @@ const BudgetCard = ({ budget }: BudgetCardPropsType) => {
       </p>
       <div className="bg-RANGE-BG mt-3 h-2 rounded-md">
         <div
-          className={`bg-GREEN h-2 rounded-md ${percent < 100 ? `bg-DANGER` : ""}`}
+          className={`h-2 rounded-md ${percent < 100 ? "bg-GREEN" : "bg-DANGER"}`}
           style={{
             width: percent < 100 ? `${percent}%` : "100%",
           }}
