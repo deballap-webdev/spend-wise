@@ -24,7 +24,7 @@ const Nav = () => {
   useEscapeModal(isNavOpen, setIsNavOpen);
   return (
     <div
-      className={`fixed top-0 left-0 z-30 h-screen w-screen bg-[rgba(60,68,80,0.6)] backdrop-blur-sm md:sticky md:w-fit md:bg-none md:backdrop-blur-none ${isNavOpen ? "flex" : "hidden md:flex"}`}
+      className={`bg-BACKDROP fixed top-0 left-0 z-30 h-screen w-screen backdrop-blur-sm md:sticky md:w-fit md:bg-none md:backdrop-blur-none ${isNavOpen ? "flex" : "hidden md:flex"}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsNavOpen(false);
       }}
