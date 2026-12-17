@@ -36,7 +36,7 @@ const Delete = <T,>({
         </div>
         <p className="text-LIGHT-TEXT -mt-2 text-[0.8rem]">{`${description} will be removed from your workspace. This cannot be undone`}</p>
 
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
           <button
             className="border-BORDER rounded-md border px-2 py-0.5"
             onClick={() => setIsDeleteOpen(false)}
@@ -51,7 +51,7 @@ const Delete = <T,>({
             }}
           >
             <LuTrash2 />
-            Delete Transaction
+            Delete {headText}
           </button>
         </div>
       </div>

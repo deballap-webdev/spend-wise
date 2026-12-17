@@ -18,6 +18,7 @@ import ratesCacheModel from "./models/ratesCacheModel";
 import uiModel from "./models/uiModel";
 
 import type { CategoryType, TransactionType } from "./types";
+import getCurrencyRate from "./utils/getCurrencyRate";
 
 export type CategoryArrayItem = {
   [K in CategoryType]: {
@@ -84,8 +85,13 @@ export default createStore<StoreModel>({
       state.settings.startDate,
     );
     const totalInCurrency = transInCycle.reduce((accum, transaction) => {
-      const targetRate =
-        state.ratesCache.cache[transaction.date][state.settings.currency];
+      const targetRate = getCurrencyRate(
+        state.ratesCache.cache,
+        state.settings.currency,
+        transaction.date,
+        state.ratesCache.latestDate,
+      );
+
       const amountInCurrency = convCurrency(
         transaction.amount,
         state.settings.currency,
@@ -106,8 +112,12 @@ export default createStore<StoreModel>({
     const totalInCurrency = transInCycle
       .filter((transaction) => transaction.category === category)
       .reduce((accum, transaction) => {
-        const targetRate =
-          state.ratesCache.cache[transaction.date][state.settings.currency];
+        const targetRate = getCurrencyRate(
+          state.ratesCache.cache,
+          state.settings.currency,
+          transaction.date,
+          state.ratesCache.latestDate,
+        );
 
         const amountInCurrency = convCurrency(
           transaction.amount,

@@ -28,7 +28,7 @@ export function getCycleDates(startDate: string, prev: boolean = false) {
   if (!startDate) {
     const monthIndex = prev ? new Date().getMonth() - 1 : new Date().getMonth();
     const yr = new Date().getFullYear();
-    const lastDay = new Date(yr, monthIndex - 1, 0).getDate();
+    const lastDay = new Date(yr, monthIndex + 1, 0).getDate();
     return {
       cycleEnd: new Date(yr, monthIndex, lastDay),
       cycleStart: new Date(yr, monthIndex, 1),

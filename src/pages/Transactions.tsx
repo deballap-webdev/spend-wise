@@ -1,5 +1,5 @@
 import useActiveComponent from "../hooks/useActiveOutlet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useStoreRehydrated } from "easy-peasy";
 import { isThisWeek, isThisMonth, isToday } from "date-fns";
 import { LuSearch, LuDownload } from "react-icons/lu";
@@ -31,6 +31,10 @@ const Transactions = () => {
   const isRehydrated = useStoreRehydrated();
   useEscapeModal(isModalOpen, setIsModalOpen);
   const [pageNumber, setPageNumber] = useState(1);
+
+  const currency = useStoreState((state) => state.settings.currency);
+  const cache = useStoreState((state) => state.ratesCache.cache);
+
   const filteredTransactions = transactions.filter((transaction) => {
     const matchesSearch =
       transaction.description.toLowerCase().includes(search.toLowerCase()) ||
@@ -59,6 +63,10 @@ const Transactions = () => {
     );
   });
 
+  useEffect(() => {
+    setPageNumber(1);
+  }, [filteredTransactions]);
+
   const handleFilter = (
     e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
   ) => {
@@ -78,7 +86,9 @@ const Transactions = () => {
         </div>
         <div className="flex">
           <button
-            onClick={() => exportToCSV(filteredTransactions, symbol)}
+            onClick={() =>
+              exportToCSV(filteredTransactions, symbol, currency, cache)
+            }
             className="border-BORDER hover:bg-LIGHT-GREEN hover:text-GREEN mr-3 flex cursor-pointer flex-row items-center gap-1 rounded-md border px-2 py-1 shadow"
             title="export to csv"
           >

@@ -1,28 +1,45 @@
-import type { SymbolType, Transaction } from "../types";
+import type {
+  CacheType,
+  CurrencyType,
+  SymbolType,
+  Transaction,
+} from "../types";
+import convCurrency from "./convCurrency";
+import getCurrencyRate from "./getCurrencyRate";
 
-const exportToCSV = (transactions: Transaction[], symbol: SymbolType): void => {
+const exportToCSV = (
+  transactions: Transaction[],
+  symbol: SymbolType,
+  currency: CurrencyType,
+  cache: CacheType,
+): void => {
   const headers = [
-    "Desription",
+    "Description",
     "Category",
     "Type",
     "Date",
     `Amount (${symbol})`,
   ];
 
-  const rows = transactions.map((t) => [
-    `"${t.description}"`,
-    t.category,
-    t.type,
-    t.date,
-    t.amount,
-  ]);
+  const latestDate = Object.keys(cache).sort().pop();
+
+  const rows = transactions.map((t) => {
+    const targetRate = getCurrencyRate(cache, currency, t.date, latestDate);
+    const convAmount = convCurrency(
+      t.amount,
+      currency,
+      t.rateToUSD,
+      targetRate,
+    );
+    return [`"${t.description}"`, t.category, t.type, t.date, convAmount];
+  });
 
   const csvContent = [
     headers.join(","),
     ...rows.map((row) => row.join(",")),
   ].join("\n");
 
-  const blob = new Blob([csvContent], { type: "text/csv;charst=utf-8;" });
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 

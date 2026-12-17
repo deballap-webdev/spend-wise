@@ -1,6 +1,7 @@
 import { isThisYear, parseISO } from "date-fns";
 import convCurrency from "./convCurrency";
 import type { CurrencyType, Transaction, CacheType } from "../types";
+import getCurrencyRate from "./getCurrencyRate";
 
 const monthlyTotals = {
   jan: {
@@ -67,6 +68,7 @@ const getMonthlyTotals = (
   trans: Transaction[],
   rates: CacheType,
   currency: CurrencyType,
+  latestDate?: string,
 ) => {
   const validTrans = trans.filter((tran) => isThisYear(parseISO(tran.date)));
   const monthArray = [
@@ -87,8 +89,7 @@ const getMonthlyTotals = (
   validTrans.forEach((tran) => {
     const myDate = new Date(tran.date);
 
-    const targetRate =
-      tran.currency === "USD" ? 1 : rates[tran.date][tran.currency];
+    const targetRate = getCurrencyRate(rates, currency, tran.date, latestDate);
 
     const month = monthArray[myDate.getMonth()];
 
