@@ -13,7 +13,7 @@ const Goals = () => {
   const [isCreateGoalOpen, setIsCreateGoalOpen] = useState(false);
   const isRehydrated = useStoreRehydrated();
   if (!isRehydrated) return <Loading />;
-  console.log(goals);
+
   return (
     <main className="bg-BODY-BG flex min-h-[calc(100vh-80px)] grow flex-col gap-4 px-6 pt-4 pb-12">
       <div className="flex items-center justify-between">
