@@ -1,5 +1,5 @@
 import useActiveComponent from "../hooks/useActiveOutlet";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useStoreRehydrated } from "easy-peasy";
 import { isThisWeek, isThisMonth, isToday } from "date-fns";
 import { LuSearch, LuDownload } from "react-icons/lu";
@@ -62,10 +62,6 @@ const Transactions = () => {
       matchesDate[properCase(dateRange) as DateFilterType]
     );
   });
-
-  useEffect(() => {
-    setPageNumber(1);
-  }, [filteredTransactions]);
 
   const handleFilter = (
     e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
