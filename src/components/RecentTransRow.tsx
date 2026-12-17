@@ -4,6 +4,7 @@ import getIcon from "../utils/getIcon";
 import convCurrency from "../utils/convCurrency";
 import { format, parseISO } from "date-fns";
 import type { Transaction } from "../types";
+import getCurrencyRate from "../utils/getCurrencyRate";
 
 type PropsType = {
   trans: Transaction;
@@ -14,8 +15,13 @@ const RecentTransRow = ({ trans }: PropsType) => {
   const icon = getIcon(trans.category);
   const dateTime = parseISO(trans.date);
   const currency = useStoreState((state) => state.settings.currency);
-  const cache = useStoreState((state) => state.ratesCache.cache);
-  const targetRate = cache[trans.date][currency];
+  const ratesCache = useStoreState((state) => state.ratesCache);
+  const targetRate = getCurrencyRate(
+    ratesCache.cache,
+    currency,
+    trans.date,
+    ratesCache.latestDate,
+  );
   const formattedAmount = convCurrency(
     trans.amount,
     currency,
