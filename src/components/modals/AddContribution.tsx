@@ -96,7 +96,7 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
                 min="0.01"
 
                 value={field.value ?? ""}
-                onChange={(e) => field.onChange(handleAmount(e))}
+                onChange={(e) => field.onChange(handleAmount(e.target.value))}
               />
             )}
           />

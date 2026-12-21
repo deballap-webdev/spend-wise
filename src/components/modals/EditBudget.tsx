@@ -129,7 +129,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
                 name="limit"
                 id="limit"
                 value={field.value ?? ""}
-                onChange={(e) => field.onChange(handleAmount(e))}
+                onChange={(e) => field.onChange(handleAmount(e.target.value))}
               />
             )}
           />
