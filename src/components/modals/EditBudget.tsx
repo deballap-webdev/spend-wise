@@ -69,7 +69,7 @@ const EditBudget = ({ budget, setIsEditBudgetOpen, convLimit }: PropsType) => {
     const updatedBudget = {
       ...budget,
       ...data,
-      limit: convCurrency(data.limit, budget.currency, rateToUSD, targetRate),
+      limit: convCurrency(data.limit, budget.currency, targetRate, rateToUSD),
     };
     setExists(false);
     editBudget(updatedBudget);

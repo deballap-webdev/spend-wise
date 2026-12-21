@@ -81,7 +81,7 @@ const AddContribution = ({ goal, setIsAddContOpen }: PropsType) => {
         </div>
         <p className="text-LIGHT-TEXT text-[0.8rem]">
           {goal.name} • {symbol}
-          {convtargetAmount - convSavedAmount} remaining
+          {(convtargetAmount - convSavedAmount).toFixed(2)} remaining
         </p>
         <div className="input-label">
           <label htmlFor="contributeAmount">Amount{`(${symbol})`}</label>

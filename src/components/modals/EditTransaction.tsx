@@ -65,31 +65,28 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
       description: transaction.description,
       category: transaction.category,
       note: transaction.note ?? "",
+
       amount: convCurrency(
         transaction.amount,
         currency,
         transaction.rateToUSD,
         targetCurrencyRate,
       ).toString(),
+
       date: transaction.date,
     },
   });
 
-  const onSubmit: SubmitHandler<TransactionOutput> = async (data) => {
-    const amountInUSD = data.amount / targetCurrencyRate;
-    const finalSavedAmount =
-      transaction.currency === "USD"
-        ? amountInUSD
-        : amountInUSD * transaction.rateToUSD;
+  // const some = convCurrency(2, "USD", )
 
+  const onSubmit: SubmitHandler<TransactionOutput> = async (data) => {
     const updatedTransaction = {
       ...transaction,
       ...data,
-      amount: finalSavedAmount,
     };
 
     const todayStr = new Date().toISOString().split("T")[0];
-    const ratesDate = todayStr <= data.date ? data.date : todayStr;
+    const ratesDate = todayStr >= data.date ? data.date : todayStr;
     const rates = await currencyApi(ratesDate, "ngn,eur");
 
     if ("err" in rates) {
@@ -101,9 +98,21 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
       return;
     }
 
-    const rateToUSD = currency === "USD" ? 1 : rates[currency];
+    const rateToUSD =
+      transaction.currency === "USD" ? 1 : rates[transaction.currency];
+
+    const targetCurrencyRate = currency === "USD" ? 1 : rates[currency];
+
+    const amountInUSD = data.amount / targetCurrencyRate;
+    const finalSavedAmount =
+      transaction.currency === "USD" ? amountInUSD : amountInUSD * rateToUSD;
+
     setRateCache({ [data.date]: rates });
-    editTransaction({ ...updatedTransaction, rateToUSD });
+    editTransaction({
+      ...updatedTransaction,
+      rateToUSD,
+      amount: finalSavedAmount,
+    });
     setIsEditOpen(false);
     setFetchError(null);
   };
