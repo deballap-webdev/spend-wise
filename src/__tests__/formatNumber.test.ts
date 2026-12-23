@@ -13,7 +13,7 @@ describe("formatNumber utility function", () => {
     expect(formatNumber(999.9998, "$")).toBe("$999.9998");
   });
 
-  it("should add the correct prefix", () => {
+  it("should add the correct suffix", () => {
     expect(formatNumber(20000, "₦")).toBe("₦20K");
 
     expect(formatNumber(2500000, "$")).toBe("$2.5M");

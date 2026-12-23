@@ -24,10 +24,21 @@ const getTransInPrevCycle = (
   );
 };
 
-export function getCycleDates(startDate: string, prev: boolean = false) {
+export function getCycleDates(startDate?: string, prev?: boolean) {
   if (!startDate) {
-    const monthIndex = prev ? new Date().getMonth() - 1 : new Date().getMonth();
-    const yr = new Date().getFullYear();
+    let monthIndex = prev ? new Date().getMonth() - 1 : new Date().getMonth();
+    let yr = new Date().getFullYear();
+
+    if (monthIndex < 0) {
+      yr -= 1;
+      monthIndex = 11;
+    }
+
+    if (monthIndex > 11) {
+      yr += 1;
+      monthIndex = 0;
+    }
+
     const lastDay = new Date(yr, monthIndex + 1, 0).getDate();
     return {
       cycleEnd: new Date(yr, monthIndex, lastDay),
@@ -35,7 +46,14 @@ export function getCycleDates(startDate: string, prev: boolean = false) {
     };
   }
 
-  const day = parseISO(startDate).getDate();
+  const parsedStart = parseISO(startDate);
+  if (Number.isNaN(parsedStart.getTime())) {
+    throw new Error(
+      `Invalid startDate format: ${startDate}. Expected YYYY-MM-DD.`,
+    );
+  }
+  const day = parsedStart.getDate();
+
   const todayStr = new Date().toISOString().split("T")[0];
   const year = parseISO(todayStr).getFullYear();
   const month = prev

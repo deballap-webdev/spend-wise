@@ -190,7 +190,7 @@ const EditTransaction = ({ transaction, setIsEditOpen }: PropsType) => {
                   id="amount"
                   name="amount"
                   value={field.value}
-                  onChange={(e) => field.onChange(handleAmount(e))}
+                  onChange={(e) => field.onChange(handleAmount(e.target.value))}
                   disabled={isSubmitting}
                 />
               )}
