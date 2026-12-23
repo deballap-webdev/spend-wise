@@ -27,9 +27,11 @@ export interface Transaction {
   category: CategoryType;
 }
 
+type BudgetCategory = Exclude<CategoryType, "income">;
+
 export interface Budget {
   id: number;
-  category: CategoryType;
+  category: BudgetCategory;
   limit: number;
   currency: CurrencyType;
 }
