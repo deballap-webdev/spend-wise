@@ -47,8 +47,11 @@ describe("store allocations model", () => {
 
   it("should edit the right budget object keys and budget by id", () => {
     const editBudget = store.getActions().allocations.editBudget;
+    const setBudgets = store.getActions().allocations.setBudgets;
 
     expect(store.getState().allocations.budgets).toEqual([]);
+    setBudgets(mockBudgets);
+
     editBudget({
       id: 3,
       limit: 500,
@@ -58,18 +61,16 @@ describe("store allocations model", () => {
 
     store.getState().allocations.budgets.forEach((budget) => {
       if (budget.id !== 3) {
-        expect(budget).toEqual(
-          store.getState().allocations.budgets.find((b) => b.id === budget.id),
+        expect(budget).toStrictEqual(
+          mockBudgets.find((b) => b.id === budget.id),
         );
       } else {
-        expect(budget).not.toEqual(
-          store.getState().allocations.budgets.find((b) => b.id === budget.id),
+        expect(budget).not.toStrictEqual(
+          mockBudgets.find((b) => b.id === budget.id),
         );
 
         for (const key in budget) {
-          const prevBudget = store
-            .getState()
-            .allocations.budgets.find((b) => b.id === budget.id);
+          const prevBudget = mockBudgets.find((b) => b.id === budget.id);
           const prevValue = prevBudget
             ? prevBudget[key as keyof Budget]
             : undefined;

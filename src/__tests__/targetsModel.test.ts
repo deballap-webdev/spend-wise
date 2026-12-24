@@ -58,6 +58,7 @@ describe("store targets model", () => {
 
   it("should edit the right goal object keys and goal by id", () => {
     const editGoal = store.getActions().targets.editGoal;
+    const setGoals = store.getActions().targets.setGoals;
 
     expect(store.getState().targets.goals).toEqual([]);
     const goalToEdit = mockGoals.find((g) => g.id === 3) as Goal;
@@ -69,18 +70,12 @@ describe("store targets model", () => {
 
     store.getState().targets.goals.forEach((goal) => {
       if (goal.id !== 3) {
-        expect(goal).toEqual(
-          store.getState().targets.goals.find((g) => g.id === goal.id),
-        );
+        expect(goal).toEqual(mockGoals.find((g) => g.id === goal.id));
       } else {
-        expect(goal).not.toEqual(
-          store.getState().targets.goals.find((g) => g.id === goal.id),
-        );
+        expect(goal).not.toEqual(mockGoals.find((g) => g.id === goal.id));
 
         for (const key in goal) {
-          const prevBudget = store
-            .getState()
-            .targets.goals.find((g) => g.id === goal.id);
+          const prevBudget = mockGoals.find((g) => g.id === goal.id);
           const prevValue = prevBudget
             ? prevBudget[key as keyof Goal]
             : undefined;

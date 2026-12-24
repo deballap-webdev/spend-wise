@@ -103,8 +103,12 @@ describe("historyModel utils function", () => {
 
     it("should edit the right transaction object keys and transaction by id", () => {
       const editTransaction = store.getActions().history.editTransaction;
+      const setTransactions = store.getActions().history.setTransactions;
 
       expect(store.getState().history.transactions).toEqual([]);
+
+      setTransactions(mockTransactions);
+
       editTransaction({
         id: 103,
         description: "Bus fare",
@@ -117,28 +121,24 @@ describe("historyModel utils function", () => {
       });
 
       store.getState().history.transactions.forEach((transaction) => {
-        if (transaction.id !== 3) {
+        if (transaction.id !== 103) {
           expect(transaction).toEqual(
-            store
-              .getState()
-              .history.transactions.find((t) => t.id === transaction.id),
+            mockTransactions.find((t) => t.id === transaction.id),
           );
         } else {
           expect(transaction).not.toEqual(
-            store
-              .getState()
-              .history.transactions.find((t) => t.id === transaction.id),
+            mockTransactions.find((t) => t.id === transaction.id),
           );
 
           for (const key in transaction) {
-            const prevBudget = store
-              .getState()
-              .history.transactions.find((t) => t.id === transaction.id);
+            const prevBudget = mockTransactions.find(
+              (t) => t.id === transaction.id,
+            );
             const prevValue = prevBudget
               ? prevBudget[key as keyof Transaction]
               : undefined;
             const currentValue = transaction[key as keyof Transaction];
-            if (key !== "category") {
+            if (key !== "amount") {
               expect(currentValue).toEqual(prevValue);
             } else {
               expect(currentValue).not.toEqual(prevValue);
@@ -156,13 +156,13 @@ describe("historyModel utils function", () => {
       setTransactions(mockTransactions);
 
       expect(store.getState().history.transactions).toEqual(mockTransactions);
-      deleteTransaction(3);
+      deleteTransaction(103);
 
       mockTransactions.forEach((t) => {
         const transaction = store
           .getState()
           .history.transactions.find((transaction) => transaction.id === t.id);
-        if (t.id !== 3) {
+        if (t.id !== 103) {
           {
             expect(transaction).toEqual(t);
             expect(transaction).toBeDefined();
@@ -323,6 +323,7 @@ describe("historyModel utils function", () => {
       const transactions = store.getState().history.transactions;
 
       expect(transactionsSortedByDate).not.toEqual(transactions);
+      expect(mockTransactions).toEqual(transactions);
     });
   });
 });
