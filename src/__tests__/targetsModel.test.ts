@@ -2,7 +2,6 @@ import { createStore } from "easy-peasy";
 import { type StoreModel, storeObject } from "../store";
 import { type Store } from "easy-peasy";
 import type { Goal } from "../types";
-import { waitFor } from "@testing-library/react";
 
 const mockGoals: Goal[] = [
   {
@@ -45,26 +44,22 @@ describe("store targets model", () => {
 
   it("should set goals properly", () => {
     const setGoals = store.getActions().targets.setGoals;
-    const budgetsArray = store.getState().targets.goals;
 
-    expect(budgetsArray).toEqual([]);
+    expect(store.getState().targets.goals).toEqual([]);
 
     setGoals(mockGoals);
-    waitFor(() => {
-      expect(budgetsArray).toStrictEqual(mockGoals);
-    });
+
+    expect(store.getState().targets.goals).toStrictEqual(mockGoals);
 
     setGoals([]);
-    waitFor(() => {
-      expect(budgetsArray).toEqual([]);
-    });
+
+    expect(store.getState().targets.goals).toEqual([]);
   });
 
   it("should edit the right goal object keys and goal by id", () => {
-    const budgetsArray = store.getState().targets.goals;
     const editGoal = store.getActions().targets.editGoal;
 
-    expect(budgetsArray).toEqual([]);
+    expect(store.getState().targets.goals).toEqual([]);
     const goalToEdit = mockGoals.find((g) => g.id === 3) as Goal;
 
     editGoal({
@@ -72,14 +67,20 @@ describe("store targets model", () => {
       targetDate: "2026-08-01",
     });
 
-    budgetsArray.forEach((goal) => {
+    store.getState().targets.goals.forEach((goal) => {
       if (goal.id !== 3) {
-        expect(goal).toEqual(budgetsArray.find((g) => g.id === goal.id));
+        expect(goal).toEqual(
+          store.getState().targets.goals.find((g) => g.id === goal.id),
+        );
       } else {
-        expect(goal).not.toEqual(budgetsArray.find((g) => g.id === goal.id));
+        expect(goal).not.toEqual(
+          store.getState().targets.goals.find((g) => g.id === goal.id),
+        );
 
         for (const key in goal) {
-          const prevBudget = budgetsArray.find((g) => g.id === goal.id);
+          const prevBudget = store
+            .getState()
+            .targets.goals.find((g) => g.id === goal.id);
           const prevValue = prevBudget
             ? prevBudget[key as keyof Goal]
             : undefined;
@@ -95,27 +96,24 @@ describe("store targets model", () => {
   });
 
   it("it should delete the right goal using id", async () => {
-    const budgetsArray = store.getState().targets.goals;
     const deleteGoal = store.getActions().targets.deleteGoal;
     const setGoals = store.getActions().targets.setGoals;
 
+    expect(store.getState().targets.goals).toEqual([]);
     setGoals(mockGoals);
 
-    expect(budgetsArray).toEqual([]);
-    setGoals(mockGoals);
-
-    waitFor(() => expect(budgetsArray).toEqual(mockGoals));
+    expect(store.getState().targets.goals).toEqual(mockGoals);
     deleteGoal(3);
 
     mockGoals.forEach((g) => {
-      const goal = budgetsArray.find((goal) => goal.id === g.id);
+      const goal = store
+        .getState()
+        .targets.goals.find((goal) => goal.id === g.id);
       if (g.id !== 3) {
-        waitFor(() => {
-          expect(goal).toEqual(g);
-          expect(goal).toBeDefined();
-        });
+        expect(goal).toEqual(g);
+        expect(goal).toBeDefined();
       } else {
-        waitFor(() => expect(goal).not.toBeDefined());
+        expect(goal).not.toBeDefined();
       }
     });
   });
@@ -124,12 +122,11 @@ describe("store targets model", () => {
     const setGoals = store.getActions().targets.setGoals;
     const editGoal = store.getActions().targets.editGoal;
     const deleteGoal = store.getActions().targets.deleteGoal;
-    const budgetsArray = store.getState().targets.goals;
 
-    expect(budgetsArray).toEqual([]);
+    expect(store.getState().targets.goals).toEqual([]);
 
     setGoals(mockGoals);
-    waitFor(() => expect(budgetsArray).toEqual(mockGoals));
+    expect(store.getState().targets.goals).toEqual(mockGoals);
 
     editGoal({
       id: 4,
@@ -139,21 +136,20 @@ describe("store targets model", () => {
       targetAmount: 85000,
       targetDate: "2027-01-01",
     });
-    waitFor(() => expect(budgetsArray).toEqual(mockGoals));
+    expect(store.getState().targets.goals).toEqual(mockGoals);
 
     deleteGoal(4);
-    waitFor(() => expect(budgetsArray).toEqual(mockGoals));
+    expect(store.getState().targets.goals).toEqual(mockGoals);
   });
 
   it("should add goals correctly without affeting existing state", () => {
     const setGoals = store.getActions().targets.setGoals;
     const addGoal = store.getActions().targets.addGoal;
-    const budgetsArray = store.getState().targets.goals;
 
-    expect(budgetsArray).toEqual([]);
+    expect(store.getState().targets.goals).toEqual([]);
 
     setGoals(mockGoals);
-    waitFor(() => expect(budgetsArray).toEqual(mockGoals));
+    expect(store.getState().targets.goals).toEqual(mockGoals);
 
     const newBudget: Goal = {
       id: 4,
@@ -166,6 +162,6 @@ describe("store targets model", () => {
 
     addGoal(newBudget);
 
-    waitFor(() => expect(budgetsArray).toEqual([...mockGoals, newBudget]));
+    expect(store.getState().targets.goals).toEqual([...mockGoals, newBudget]);
   });
 });
