@@ -1,8 +1,6 @@
-import {
-  getCycleDates,
-  getTransInPrevCycle,
-} from "../utils/filterTransByBudgetCycle";
-import type { Transaction } from "../types";
+import filterTransByBudgetCycle from "../../utils/filterTransByBudgetCycle";
+import type { Transaction } from "../../types";
+import { isThisMonth } from "date-fns";
 
 export const mockTransactions: Transaction[] = [
   // Before Dec 30 boundary (inside Nov 30 - Dec 30 cycle when today < Dec 30)
@@ -95,64 +93,59 @@ export const mockTransactions: Transaction[] = [
   },
 ];
 
-describe("getTransInPrevCycle utils function", () => {
-  beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
-
-  it("should return trans in the prev month on default", () => {
-    const filteredTrans = getTransInPrevCycle(mockTransactions, "");
-    const { cycleStart, cycleEnd } = getCycleDates("", true);
-    const isDateInCycle = (date: string) =>
-      new Date(date) >= cycleStart && new Date(date) < cycleEnd;
-
-    filteredTrans.forEach((tran) =>
-      expect(isDateInCycle(tran.date)).toBe(true),
-    );
-
-    const remainingTrans = mockTransactions.filter(
-      (tran) => filteredTrans.includes(tran) === false,
-    );
-
-    remainingTrans.forEach((tran) =>
-      expect(isDateInCycle(tran.date)).toBe(false),
-    );
+describe("filterTransByBudgetCycle utils func", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
   });
 
-  it("should roll back trans to dec last yr dates on jan for default behaviour", () => {
-    vi.setSystemTime("2026-01-13T12:00:00Z");
-    const filteredTrans = getTransInPrevCycle(mockTransactions, "");
-    const startDate = new Date("2025-12-1");
-    const endDate = new Date("2025-12-31");
-    const isDateInCycle = (date: string) =>
-      new Date(date) >= startDate && new Date(date) < endDate;
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+  it("should return trans occuring this month when no start date", () => {
+    const filteredTransactions = filterTransByBudgetCycle(mockTransactions, "");
+    filteredTransactions.forEach((tran) => {
+      expect(isThisMonth(tran.date)).toBe(true);
+    });
 
-    filteredTrans.forEach((tran) =>
-      expect(isDateInCycle(tran.date)).toBe(true),
+    const otherTrans = mockTransactions.filter(
+      (tran) => !filteredTransactions.includes(tran),
     );
 
-    const remainingTrans = mockTransactions.filter(
-      (tran) => filteredTrans.includes(tran) === false,
-    );
-
-    remainingTrans.forEach((tran) =>
-      expect(isDateInCycle(tran.date)).toBe(false),
-    );
+    otherTrans.forEach((tran) => {
+      expect(isThisMonth(tran.date)).toBe(false);
+    });
   });
 
-  it("should not include trans that happened at end of cycle", () => {
-    vi.setSystemTime("2026-12-30");
-    const filteredTrans = getTransInPrevCycle(mockTransactions, "2026-12-30");
+  it("should include trans that happened on start of cycle", () => {
+    const filteredTrans = filterTransByBudgetCycle(
+      mockTransactions,
+      "2026-11-30",
+    );
+
+    expect(
+      filteredTrans.find((tran) => tran.date === "2026-11-30"),
+    ).toBeDefined();
+  });
+
+  it("should not include trans that happened at the end of cycle", () => {
+    const filteredTrans = filterTransByBudgetCycle(
+      mockTransactions,
+      "2026-11-30",
+    );
 
     expect(
       filteredTrans.find((tran) => tran.date === "2026-12-30"),
     ).not.toBeDefined();
   });
 
-  it("should correctly filterTrans with custom date (including rolling back)", () => {
-    vi.setSystemTime("2026-01-23T12:00:00Z");
-    const filteredTrans = getTransInPrevCycle(mockTransactions, "2026-01-20");
-    const startDate = new Date("2025-12-20");
-    const endDate = new Date("2026-01-20");
+  it("should correctly filterTrans with custom date (including rolling forward)", () => {
+    vi.setSystemTime("2026-12-23T12:00:00Z");
+    const filteredTrans = filterTransByBudgetCycle(
+      mockTransactions,
+      "2026-12-20",
+    );
+    const startDate = new Date("2026-12-20");
+    const endDate = new Date("2027-01-20");
 
     const isDateInCycle = (date: string) =>
       new Date(date) >= startDate && new Date(date) < endDate;
@@ -172,13 +165,16 @@ describe("getTransInPrevCycle utils function", () => {
 
   it("should return an empty array when no transactions matches date range", () => {
     vi.setSystemTime("2024-08-13T12:00:00Z");
-    const filteredTrans = getTransInPrevCycle(mockTransactions, "1999-08-20");
+    const filteredTrans = filterTransByBudgetCycle(
+      mockTransactions,
+      "2024-08-20",
+    );
 
     expect(filteredTrans).toEqual([]);
   });
 
   it("should return a new array that does not mutate the original", () => {
-    vi.setSystemTime("2027-01-22T12:00:00Z");
+    vi.setSystemTime("2026-12-22T12:00:00Z");
     const transaction: Transaction[] = [
       {
         id: 4,
@@ -202,7 +198,7 @@ describe("getTransInPrevCycle utils function", () => {
       },
     ];
 
-    const filteredTrans = getTransInPrevCycle(transaction, "2026-12-28");
+    const filteredTrans = filterTransByBudgetCycle(transaction, "2026-11-28");
 
     expect(filteredTrans).toEqual(transaction);
     expect(filteredTrans).not.toBe(transaction);

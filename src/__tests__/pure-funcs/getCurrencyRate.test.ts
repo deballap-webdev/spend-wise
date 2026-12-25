@@ -1,4 +1,4 @@
-import getCurrencyRate from "../utils/getCurrencyRate";
+import getCurrencyRate from "../../utils/getCurrencyRate";
 
 const mockLatest = { USD: 1, EUR: 0.934, NGN: 1395 };
 

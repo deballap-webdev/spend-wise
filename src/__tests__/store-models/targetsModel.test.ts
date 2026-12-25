@@ -1,7 +1,7 @@
 import { createStore } from "easy-peasy";
-import { type StoreModel, storeObject } from "../store";
+import { type StoreModel, storeObject } from "../../store";
 import { type Store } from "easy-peasy";
-import type { Goal } from "../types";
+import type { Goal } from "../../types";
 
 const mockGoals: Goal[] = [
   {
@@ -62,6 +62,8 @@ describe("store targets model", () => {
 
     expect(store.getState().targets.goals).toEqual([]);
     const goalToEdit = mockGoals.find((g) => g.id === 3) as Goal;
+
+    setGoals(mockGoals);
 
     editGoal({
       ...goalToEdit,

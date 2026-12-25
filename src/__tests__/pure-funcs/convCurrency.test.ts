@@ -1,4 +1,4 @@
-import convCurrency from "../utils/convCurrency";
+import convCurrency from "../../utils/convCurrency";
 
 describe("convCurrency utility function", () => {
   it("should return the same amount for the same currency", () => {

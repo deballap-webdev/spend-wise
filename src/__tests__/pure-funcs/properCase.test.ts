@@ -1,4 +1,4 @@
-import properCase from "../utils/properCase";
+import properCase from "../../utils/properCase";
 
 describe("properCase utility function", () => {
   it("should return a proper case word as is", () => {

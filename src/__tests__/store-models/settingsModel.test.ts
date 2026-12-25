@@ -1,5 +1,5 @@
 import { createStore, type Store } from "easy-peasy";
-import { storeObject, type StoreModel } from "../store";
+import { storeObject, type StoreModel } from "../../store";
 
 describe("store settings model", () => {
   let store!: Store<StoreModel>;

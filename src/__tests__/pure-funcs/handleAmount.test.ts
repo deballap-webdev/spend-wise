@@ -1,4 +1,4 @@
-import handleAmount from "../utils/handleAmount";
+import handleAmount from "../../utils/handleAmount";
 
 describe("handleAmount utility function", () => {
   it("should return valid plain numbers", () => {

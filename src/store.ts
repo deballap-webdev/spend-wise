@@ -80,6 +80,7 @@ export const storeObject: StoreModel = {
 
   getTotalAmountInCycle: computed((state) => (type, prev) => {
     const filterFunc = prev ? getTransInPrevCycle : filterTransByBudgetCycle;
+
     const transInCycle = filterFunc(
       state.history.transactions,
       state.settings.startDate,

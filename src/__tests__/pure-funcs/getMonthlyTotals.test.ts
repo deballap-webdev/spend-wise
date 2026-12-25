@@ -1,6 +1,6 @@
-import getMonthlyTotals from "../utils/getMonthlyTotals";
+import getMonthlyTotals from "../../utils/getMonthlyTotals";
 
-import type { CacheType, Transaction } from "../types";
+import type { CacheType, Transaction } from "../../types";
 
 // Pin system time in your test suite (e.g. vi.setSystemTime(new Date("2026-12-23T12:00:00")))
 // so isThisYear() in getMonthlyTotals is deterministic.

@@ -1,7 +1,7 @@
 import { createStore } from "easy-peasy";
-import { type StoreModel, storeObject } from "../store";
+import { type StoreModel, storeObject } from "../../store";
 import { type Store } from "easy-peasy";
-import type { Budget } from "../types";
+import type { Budget } from "../../types";
 
 const mockBudgets: Budget[] = [
   {

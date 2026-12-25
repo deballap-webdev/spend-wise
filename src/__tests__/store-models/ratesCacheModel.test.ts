@@ -1,6 +1,6 @@
 import { createStore, type Store } from "easy-peasy";
-import { storeObject, type StoreModel } from "../store";
-import type { CacheType } from "../types";
+import { storeObject, type StoreModel } from "../../store";
+import type { CacheType } from "../../types";
 
 const mockRatesCache: CacheType = {
   "2026-12-10": {

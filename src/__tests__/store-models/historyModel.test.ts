@@ -1,6 +1,6 @@
-import type { Transaction } from "../types";
+import type { Transaction } from "../../types";
 import { createStore } from "easy-peasy";
-import { type StoreModel, storeObject } from "../store";
+import { type StoreModel, storeObject } from "../../store";
 import { type Store } from "easy-peasy";
 import { parseISO } from "date-fns";
 

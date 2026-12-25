@@ -1,4 +1,4 @@
-import { getCycleDates } from "../utils/filterTransByBudgetCycle";
+import { getCycleDates } from "../../utils/filterTransByBudgetCycle";
 
 describe("getCycleDates utils function", () => {
   beforeEach(() => {

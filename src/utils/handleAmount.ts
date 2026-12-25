@@ -1,5 +1,3 @@
-import type { ChangeEvent } from "react";
-
 const handleAmount = (text: string): string => {
   const regex = /[^0-9.]/g;
   let value = text.replace(regex, "");
