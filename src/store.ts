@@ -85,6 +85,7 @@ export const storeObject: StoreModel = {
       state.history.transactions,
       state.settings.startDate,
     );
+
     const totalInCurrency = transInCycle.reduce((accum, transaction) => {
       const targetRate = getCurrencyRate(
         state.ratesCache.cache,
