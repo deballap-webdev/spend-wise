@@ -31,6 +31,7 @@ const TransactionItem = ({ transaction }: PropsType) => {
     transaction.date,
     latestDate,
   );
+
   const convAmount = convCurrency(
     transaction.amount,
     currency,
