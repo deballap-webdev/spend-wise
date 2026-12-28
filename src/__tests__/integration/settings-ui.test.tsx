@@ -1,4 +1,4 @@
-import { getByText, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Preferences from "../../components/Preferences";
 import { storeObject, type StoreModel } from "../../store";
@@ -10,7 +10,6 @@ import Budgets from "../../pages/Budgets";
 import { MemoryRouter } from "react-router";
 import App from "../../App";
 import type { Goal, Transaction, Budget } from "../../types";
-import ClearAll from "../../components/modals/ClearAll";
 import Transactions from "../../pages/Transactions";
 import Goals from "../../pages/Goals";
 

@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createStore, StoreProvider } from "easy-peasy";
 import { MemoryRouter } from "react-router";
@@ -9,7 +9,6 @@ import Transactions from "../../pages/Transactions";
 import RecentTransactions from "../../components/RecentTransactions";
 import SummaryCardWrapper from "../../components/SummaryCardWrapper";
 import currencyApi from "../../api/currencyApi";
-import TransactionList from "../../components/TransactionList";
 
 vi.mock("../../api/currencyApi", () => ({
   default: vi.fn(),
@@ -287,6 +286,7 @@ describe("Transactions Lifecycle & Filtering Flow", () => {
       writable: true,
       value: createObjectUrlSpy,
     });
+
     Object.defineProperty(URL, "revokeObjectURL", {
       writable: true,
       value: revokeObjectUrlSpy,
