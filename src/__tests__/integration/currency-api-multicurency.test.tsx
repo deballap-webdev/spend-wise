@@ -1,12 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axios, { AxiosError } from "axios";
-import { createStore, StoreProvider } from "easy-peasy";
+import { StoreProvider } from "easy-peasy";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import currencyApi from "../../api/currencyApi";
 import EditTransaction from "../../components/modals/EditTransaction";
 import TransactionForm from "../../components/modals/TransactionForm";
-import { storeObject, type StoreModel } from "../../store";
 import type { CacheType, Transaction } from "../../types";
 import store from "../../store";
 
