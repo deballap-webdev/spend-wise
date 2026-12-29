@@ -38,7 +38,7 @@ const Budgets = () => {
         </button>
       </div>
 
-      <p className="mb-2 text-[0.8rem] font-bold">
+      <p className="dateRange mb-2 text-[0.8rem] font-bold">
         Budget Cycle Started {format(cycleStart, "d MMM yyyy")} and ends{" "}
         {format(cycleEnd, "d MMM yyyy")}
       </p>

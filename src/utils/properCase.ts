@@ -8,7 +8,7 @@ const properCase = (entryText: string): string => {
 
 const cleanText = (text: string): string => {
   const regex = / {2,}/g;
-  return text.replaceAll(regex, " ");
+  return text.replaceAll(regex, " ").trim();
 };
 
 export default properCase;

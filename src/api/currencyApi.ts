@@ -17,11 +17,12 @@ const currencyApi = async (
   const cache = state.ratesCache.cache;
   const todayStr = new Date().toISOString().split("T")[0];
   const ratesDate =
-    parseISO(todayStr).getTime() <= parseISO(date).getTime() ? date : todayStr;
+    parseISO(todayStr).getTime() >= parseISO(date).getTime() ? date : todayStr;
 
   if (cache[date]) {
     return cache[date];
   }
+
   try {
     const response = await axios.get(
       `https://api.frankfurter.dev/v2/rates?base=USD&quotes=${quote}&from=${ratesDate}&to=${ratesDate}`,

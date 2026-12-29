@@ -16,7 +16,7 @@ const formatNumber = (value: number, symbol: SymbolType): string => {
       matchedTier.suffix;
     return `${symbol}${formatted}`;
   }
-  return `${symbol}${value.toLocaleString()}`;
+  return `${symbol}${value}`;
 };
 
 export default formatNumber;

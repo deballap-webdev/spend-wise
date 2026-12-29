@@ -16,8 +16,11 @@ const ProgressBar = ({ color, category }: ProgressBarPropsType) => {
   );
   const symbol = useStoreState((state) => state.settings.symbol);
   return (
-    <div>
-      <div className="flex items-center justify-between">
+    <>
+      <div
+        className="flex items-center justify-between"
+        data-testid="catContainer"
+      >
         <div className="mb-1.5 flex items-center gap-2">
           <div
             className="h-2 w-2 rounded-[50%]"
@@ -40,7 +43,7 @@ const ProgressBar = ({ color, category }: ProgressBarPropsType) => {
           className="h-2 rounded-lg"
         ></div>
       </div>
-    </div>
+    </>
   );
 };
 

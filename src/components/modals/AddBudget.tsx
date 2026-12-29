@@ -147,7 +147,7 @@ const AddBudget = ({ setIsAddBudgetOpen }: PropsType) => {
                 type="text"
                 id="limit"
                 value={field.value ?? ""}
-                onChange={(e) => field.onChange(handleAmount(e))}
+                onChange={(e) => field.onChange(handleAmount(e.target.value))}
               />
             )}
           />

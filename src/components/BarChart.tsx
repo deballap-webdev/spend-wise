@@ -18,9 +18,14 @@ Chart.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 const BarChart = () => {
   const transactions = useStoreState((state) => state.history.transactions);
-  const rates = useStoreState((state) => state.ratesCache.cache);
+  const ratesCache = useStoreState((state) => state.ratesCache);
   const currency = useStoreState((state) => state.settings.currency);
-  const monthlyTotals = getMonthlyTotals(transactions, rates, currency);
+  const monthlyTotals = getMonthlyTotals(
+    transactions,
+    ratesCache?.cache,
+    currency,
+    ratesCache?.latestDate,
+  );
   const incomeData = Object.values(monthlyTotals).map((month) => month.income);
   const expenseData = Object.values(monthlyTotals).map(
     (month) => month.expense,

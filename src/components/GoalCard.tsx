@@ -46,7 +46,7 @@ const GoalCard = ({ goal }: PropType) => {
     targetRate,
   );
   const status =
-    convSavedAmount < convTargetAmount ? "in progress" : "completed";
+    goal.savedAmount < goal.targetAmount ? "in progress" : "completed";
   const editFunction = () => {
     setIsEditGoalOpen(true);
   };

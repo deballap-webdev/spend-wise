@@ -126,7 +126,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
                   className="border-BORDER bg-INPUT-BG rounded-md border px-2 py-2 text-[0.8rem]"
 
                   value={field.value ?? ""}
-                  onChange={(e) => field.onChange(handleAmount(e))}
+                  onChange={(e) => field.onChange(handleAmount(e.target.value))}
                 />
               )}
             />
@@ -151,7 +151,7 @@ const CreateGoal = ({ setIsCreateGoalOpen }: PropsType) => {
                   className="border-BORDER bg-INPUT-BG rounded-md border px-2 py-2 text-[0.8rem]"
 
                   value={field.value ?? ""}
-                  onChange={(e) => field.onChange(handleAmount(e))}
+                  onChange={(e) => field.onChange(handleAmount(e.target.value))}
                 />
               )}
             />

@@ -53,11 +53,11 @@ const historyModel: HistoryModelType = persist(
         state.transactions.find((transaction) => id === transaction.id),
     ),
 
-    transactionsSortedByDate: computed((state) => [
-      ...state.transactions.sort(
+    transactionsSortedByDate: computed((state) =>
+      [...state.transactions].sort(
         (a, b) => parseISO(b.date).getTime() - parseISO(a.date).getTime(),
       ),
-    ]),
+    ),
   },
   {
     storage: localStorage,

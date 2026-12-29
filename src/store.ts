@@ -70,7 +70,7 @@ export interface StoreModel {
   typeArray: TypeArrayItem[];
 }
 
-export default createStore<StoreModel>({
+export const storeObject: StoreModel = {
   allocations: allocationsModel,
   targets: targetsModel,
   ratesCache: ratesCacheModel,
@@ -80,10 +80,12 @@ export default createStore<StoreModel>({
 
   getTotalAmountInCycle: computed((state) => (type, prev) => {
     const filterFunc = prev ? getTransInPrevCycle : filterTransByBudgetCycle;
+
     const transInCycle = filterFunc(
       state.history.transactions,
       state.settings.startDate,
     );
+
     const totalInCurrency = transInCycle.reduce((accum, transaction) => {
       const targetRate = getCurrencyRate(
         state.ratesCache.cache,
@@ -178,7 +180,9 @@ export default createStore<StoreModel>({
     const prevCycleIncome = state.getTotalAmountInCycle("income", true);
     return parseFloat((thisCycleIncome - prevCycleIncome).toFixed(2));
   }),
-});
+};
+
+export default createStore<StoreModel>(storeObject);
 
 export const { useStoreActions, useStoreState, useStoreDispatch, useStore } =
   createTypedHooks<StoreModel>();

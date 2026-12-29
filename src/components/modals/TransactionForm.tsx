@@ -161,7 +161,7 @@ const TransactionForm = ({ setIsModalOpen }: PropsType) => {
                   id="amount"
                   value={field.value}
                   inputMode="decimal"
-                  onChange={(e) => field.onChange(handleAmount(e))}
+                  onChange={(e) => field.onChange(handleAmount(e.target.value))}
                   disabled={isSubmitting}
                 />
               )}
