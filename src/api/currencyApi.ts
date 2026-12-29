@@ -22,6 +22,7 @@ const currencyApi = async (
   if (cache[date]) {
     return cache[date];
   }
+
   try {
     const response = await axios.get(
       `https://api.frankfurter.dev/v2/rates?base=USD&quotes=${quote}&from=${ratesDate}&to=${ratesDate}`,

@@ -115,9 +115,7 @@ describe("Budgets and Goals Integration Flow", () => {
     renderBudgetsAndTransctions(store);
 
     const budgetTitle = await screen.findByText("Food Budget");
-    const budgetCard = budgetTitle.closest(
-      "div.rounded-\\[15px\\]",
-    ) as HTMLElement;
+    const budgetCard = budgetTitle.closest("div.bg-CARD-BG") as HTMLElement;
 
     const progressFill = budgetCard.querySelector(
       'div[style*="width"]',
@@ -216,9 +214,7 @@ describe("Budgets and Goals Integration Flow", () => {
 
     // edit budget limit
     const budgetTitle = screen.getByText("Food Budget");
-    const budgetCard = budgetTitle.closest(
-      "div.rounded-\\[15px\\]",
-    ) as HTMLElement;
+    const budgetCard = budgetTitle.closest("div.bg-CARD-BG") as HTMLElement;
     const editBtn = within(budgetCard).getByTitle(/edit/i);
     await userEvent.click(editBtn);
 
